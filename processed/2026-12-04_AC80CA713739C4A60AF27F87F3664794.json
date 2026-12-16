@@ -1,0 +1,37 @@
+{
+  "id": "AC80CA713739C4A60AF27F87F3664794",
+  "ts": "2026-12-04T18:15:55.000Z",
+  "source": "history",
+  "type": "text",
+  "text": "https://www.instagram.com/p/DgJUtzajaOM/?img_index=2&cnvx=MWdzNGdnZGE5c29rZQ==",
+  "preview": {
+    "url": "https://www.instagram.com/p/DgJUtzajaOM/?img_index=2&cnvx=MWdzNGdnZGE5c29rZQ==",
+    "title": "Vitoria Games BH on Instagram: \"Três carro raros sem rastreador pra você usar na sua Gameplay de GTA 6! ❤️\"",
+    "description": null
+  },
+  "urls": [
+    "https://www.instagram.com/p/DgJUtzajaOM/?img_index=2&cnvx=MWdzNGdnZGE5c29rZQ=="
+  ],
+  "links": [
+    {
+      "url": "https://www.instagram.com/p/DgJUtzajaOM/?img_index=2&cnvx=MWdzNGdnZGE5c29rZQ==",
+      "kind": "page",
+      "finalUrl": "https://www.instagram.com/p/DgJUtzajaOM/?img_index=2",
+      "title": "Vitoria Games BH no Instagram: \"Tr&#xea;s carro raros sem rastreador pra voc&#xea; usar na sua Gameplay de GTA 6! &#x2764;&#xfe0f;\"",
+      "description": "13K likes, 29 comments - vitoriagamesbh a November 24, 2026: \"Tr&#xea;s carro raros sem rastreador pra voc&#xea; usar na sua Gameplay de GTA 6! &#x2764;&#xfe0f;\".",
+      "image": "https://scontent-lis1-1.cdninstagram.com/v/t51.82787-15/926784903_18408467497203940_2438345065528893676_n.jpg?stp=c217.0.651.651a_dst-jpg_e35_s640x640_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=aoahqGH7yhAQ7kNvwEz9VrW&_nc_oc=Ado4YV8TX1bbb3ajLUN5UdRXw7m__wcFU8okRxQWx8Diqs9kl-JV86pu1rhtdt07Qwk&_nc_zt=23&_nc_ht=scontent-lis1-1.cdninstagram.com&_nc_gid=0OFQQDqVvOgIkphyA7MALA&_nc_ss=7c789&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQVNXrJApv1EgY3pEZtotDwUcLINenQn3fAKf_BvmZb-xA&oe=6B1B8D42",
+      "siteName": "Instagram",
+      "excerpt": null
+    }
+  ],
+  "transcriptError": "ERROR: [Instagram] DgJUrf5tXnn: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U",
+  "transcriptTried": true,
+  "imagesTried": true,
+  "images": [
+    "inbox/media/AC80CA713739C4A60AF27F87F3664794_carousel/01.jpg",
+    "inbox/media/AC80CA713739C4A60AF27F87F3664794_carousel/02.jpg",
+    "inbox/media/AC80CA713739C4A60AF27F87F3664794_carousel/03.jpg",
+    "inbox/media/AC80CA713739C4A60AF27F87F3664794_carousel/04.jpg"
+  ],
+  "update": true
+}

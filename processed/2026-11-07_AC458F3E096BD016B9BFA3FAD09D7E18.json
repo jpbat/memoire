@@ -1,0 +1,16 @@
+{
+  "id": "AC458F3E096BD016B9BFA3FAD09D7E18",
+  "ts": "2026-11-07T21:08:14.000Z",
+  "source": "history",
+  "type": "text",
+  "text": "https://go.tieplayer.com/Tournaments/OpenDLCozinhasMiele/tieplayer",
+  "urls": [
+    "https://go.tieplayer.com/Tournaments/OpenDLCozinhasMiele/tieplayer"
+  ],
+  "links": [
+    {
+      "url": "https://go.tieplayer.com/Tournaments/OpenDLCozinhasMiele/tieplayer",
+      "error": "HTTP 403"
+    }
+  ]
+}

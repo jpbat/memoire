@@ -1,0 +1,31 @@
+{
+  "id": "ACD0930E728BEA49B3B801F5351D67DA",
+  "ts": "2026-12-09T12:00:17.000Z",
+  "source": "live",
+  "type": "text",
+  "text": "https://www.instagram.com/reel/De1zlGniBQp/?dmpr=MWZkd3l2bHpmMGlkdQ==",
+  "preview": {
+    "url": "https://www.instagram.com/reel/De1zlGniBQp/?dmpr=MWZkd3l2bHpmMGlkdQ==",
+    "title": "Tunde Alao on Instagram: \"Comment “studio” for the setup guide 👇 @julian.goldie_ #ai\"",
+    "description": null
+  },
+  "urls": [
+    "https://www.instagram.com/reel/De1zlGniBQp/?dmpr=MWZkd3l2bHpmMGlkdQ=="
+  ],
+  "thumb": "inbox/media/ACD0930E728BEA49B3B801F5351D67DA_thumb.jpg",
+  "links": [
+    {
+      "url": "https://www.instagram.com/reel/De1zlGniBQp/?dmpr=MWZkd3l2bHpmMGlkdQ==",
+      "kind": "page",
+      "finalUrl": "https://www.instagram.com/reel/De1zlGniBQp/",
+      "title": "Tunde Alao no Instagram: \"Comment &#x201c;studio&#x201d; for the setup guide &#x1f447;\n\n@julian.goldie_ \n\n#ai\"",
+      "description": "35K likes, 12K comments - itstundeanthony a October 23, 2026: \"Comment &#x201c;studio&#x201d; for the setup guide &#x1f447;\n\n@julian.goldie_ \n\n#ai\".",
+      "image": "https://scontent-lis1-1.cdninstagram.com/v/t51.82787-15/864869978_18639164632010761_5314059677539112338_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=OjrUY1BWi4AQ7kNvwG-XG7X&_nc_oc=AdoRA2UiZYhwCXhrDNW8nrqi97mWyQQuXK3Z7lX_obhQC0pbzkDGdcOSj0yBsLbj2t8&_nc_zt=23&_nc_ht=scontent-lis1-1.cdninstagram.com&_nc_gid=nHoo0T-sYaSvf-einSUPQQ&_nc_ss=7c789&_nc_ct=FQQ1Ciw8FQoVBAAAAA&oh=00_AQVLbn3rqiwpZ9ytW5avh5kBx61hdRtIiWp2EhNwvi7ypA&oe=6B1F4E03",
+      "siteName": "Instagram",
+      "excerpt": null
+    }
+  ],
+  "transcript": "Someone just released a free open source alternative to 11 labs and it runs completely on your own computer. It's called Voice Studio. Okay, I found the repo. Let's just copy the install prompt and we paste it into cloud code. It's installing it for us. Okay, we're in. This is cool. It looks like it just ran a check on my computer to see if it's good enough to run this software. And it looks like we've passed. So that's good news. Okay, and we can pick the quality of the output we want. Obviously, I'm going to go for max so there's no excuse. And we are in. There's a lot of features here. We have voice cloning design, dub in, transcribing. Okay, but the one I'm most interested in is voice cloning. I'm going to try to clone my voice by uploading this 15 seconds clip of me talking. Let's name the profile Sunday. Okay, apparently it's cloned my voice locally for free, but let's see how good it is. Let's get it to say if this works, then it's a fact. It's generating the audio. Okay, it's done. Let's hit the output. If this works, then it's a fact. That's pretty good. And I guess there's only one more thing to say. This is a 100% fact.",
+  "transcriptLang": "en",
+  "transcriptTried": true
+}

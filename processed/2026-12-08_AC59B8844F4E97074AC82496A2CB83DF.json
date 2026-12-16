@@ -1,0 +1,30 @@
+{
+  "id": "AC59B8844F4E97074AC82496A2CB83DF",
+  "ts": "2026-12-08T11:38:33.000Z",
+  "source": "live",
+  "type": "text",
+  "text": "https://www.instagram.com/reel/DgnixzziGLa/?jplx=MWNrYmE1ZjZpMHE0dg==",
+  "preview": {
+    "url": "https://www.instagram.com/reel/DgnixzziGLa/?jplx=MWNrYmE1ZjZpMHE0dg==",
+    "title": "Tiarnan | AI Automation on Instagram: \"Comment \"PRINT\" and I'll send it over. 📩 #claude #claudecode #3dprinting #aitools #3dmodeling\"",
+    "description": null
+  },
+  "urls": [
+    "https://www.instagram.com/reel/DgnixzziGLa/?jplx=MWNrYmE1ZjZpMHE0dg=="
+  ],
+  "links": [
+    {
+      "url": "https://www.instagram.com/reel/DgnixzziGLa/?jplx=MWNrYmE1ZjZpMHE0dg==",
+      "kind": "page",
+      "finalUrl": "https://www.instagram.com/reel/DgnixzziGLa/",
+      "title": "Tiarnan | AI Automation no Instagram: \"Comment \"PRINT\" and I'll send it over. &#x1f4e9;\n\n#claude #claudecode #3dprinting #aitools #3dmodeling\"",
+      "description": "tiarnan.ai a December 6, 2026: \"Comment \"PRINT\" and I'll send it over. &#x1f4e9;\n\n#claude #claudecode #3dprinting #aitools #3dmodeling\".",
+      "image": "https://scontent-lis1-1.cdninstagram.com/v/t51.82787-15/943655499_18134324044801324_6526493870347351679_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=wEf1lbPgZn0Q7kNvwE5B3Dz&_nc_oc=Adr93tOHBjSAWh_wfnY272vpSG58Tg26nkVPWHbOreT14lW0TltGfoCmCpEWXK_GwAI&_nc_zt=23&_nc_ht=scontent-lis1-1.cdninstagram.com&_nc_gid=3Q83B6H2mqG2bqg6COxPhQ&_nc_ss=7c789&_nc_ct=FQQ1Ciw8FQoVBAAAAA&oh=00_AQX5zKtIiNjw8bMcDf6h_c15liSHU8-sPPeJBMDvrLte-g&oe=6B1DCB1F",
+      "siteName": "Instagram",
+      "excerpt": null
+    }
+  ],
+  "transcript": "Claude just killed 3D modeling. This free GitHub repo lets 3D print anything. Just tell Claude what you want. Type, make me a coffee mug with a big handle. Claude builds it in 3D, right in front of you. It shapes the cup, hollows it out, and adds the handle. It checks the walls are thick enough to print. Then, send it right to your 3D printer to build. In three days, almost 10,000 people saved this repo. Comment, print, and I'll send it over.",
+  "transcriptLang": "en",
+  "transcriptTried": true
+}

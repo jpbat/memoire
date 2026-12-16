@@ -1,0 +1,31 @@
+{
+  "id": "ACAC8488137E5CE12ADA8D7A702607A6",
+  "ts": "2026-10-21T22:25:57.000Z",
+  "source": "history",
+  "type": "text",
+  "text": "https://www.instagram.com/reel/DexWeg6pmgP/?vrfl=c294cjVzeGpwM2Yx",
+  "preview": {
+    "url": "https://www.instagram.com/reel/DexWeg6pmgP/?vrfl=c294cjVzeGpwM2Yx",
+    "title": "Sneaky Larper on Instagram: \"This GitHub repo has 171K stars, and it makes your AI agent lazy, on purpose. It's called Ponytail: the laziest senior dev in the room, inside your agent. Ask for a date picker: without it, 335 lines. With Ponytail, 10, because the browser already has one. - Asks first: does this need to exist? Is it already in your codebase? Can it be one line? - Half the code and 45% fewer tokens in its benchmark, without cutting validation or security - /ponytail-review: reviews your changes like the senior dev who gets paged when it breaks - /ponytail-audit: checks your whole repo, most important fix first Works with Claude Code, Codex and 20 agents. Comment \"LAZY\" and I'll DM you the link. Follow @sneakylarper for a new dev tool every day. #github #aitools #claudecode #devtools #programming\"",
+    "description": null
+  },
+  "urls": [
+    "https://www.instagram.com/reel/DexWeg6pmgP/?vrfl=c294cjVzeGpwM2Yx"
+  ],
+  "links": [
+    {
+      "url": "https://www.instagram.com/reel/DexWeg6pmgP/?vrfl=c294cjVzeGpwM2Yx",
+      "kind": "page",
+      "finalUrl": "https://www.instagram.com/reel/DexWeg6pmgP/",
+      "title": "Sneaky Larper | Dev Tools no Instagram: \"This GitHub repo has 171K stars, and it makes your AI agent lazy, on purpose.\n\nIt's called Ponytail: the laziest senior dev in the room, inside your agent. Ask for a date picker: without it, 335 lines. With Ponytail, 10, because the browser already has one.\n\n- Asks first: does this need to exist? Is it already in your codebase? Can it be one line?\n- Half the code and 45% fewer tokens in its benchmark, without cutting validation or security\n- /ponytail-review: reviews your changes like the senior dev who gets paged when it breaks\n- /ponytail-audit: checks your whole repo, most important fix first\n\nWorks with Claude Code, Codex and 20 agents.\n\nComment \"LAZY\" and I'll DM you the link.\nFollow @sneakylarper for a new dev tool every day.\n\n#github #aitools #claudecode #devtools #programming\"",
+      "description": "866 likes, 147 comments - sneakylarper a October 21, 2026: \"This GitHub repo has 171K stars, and it makes your AI agent lazy, on purpose.\n\nIt's called Ponytail: the laziest senior dev in the room, inside your agent. Ask for a date picker: without it, 335 lines. With Ponytail, 10, because the browser already has one.\n\n- Asks first: does this need to exist? Is it already in your codebase? Can it be one line?\n- Half the code and 45% fewer tokens in its benchmark, without cutting validation or security\n- /ponytail-review: reviews your changes like the senior dev who gets paged when it breaks\n- /ponytail-audit: checks your whole repo, most important fix first\n\nWorks with Claude Code, Codex and 20 agents.\n\nComment \"LAZY\" and I'll DM you the link.\nFollow @sneakylarper for a new dev tool every day.\n\n#github #aitools #claudecode #devtools #programming\".",
+      "image": "https://scontent-lis1-1.cdninstagram.com/v/t51.82787-15/862434062_18126879202792236_8436074295560494873_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=dtnBA2UXqFQQ7kNvwEr8r28&_nc_oc=AdpTnWBB9z5mXGsCmCphCEwOXaSOMyCEuc5SIYq3n-6wGY20oAMvM5xkYPUVjHO0eJ0&_nc_zt=23&_nc_ht=scontent-lis1-1.cdninstagram.com&_nc_gid=dZPumW1dK8zXUqRkt8pzxg&_nc_ss=7c789&_nc_ct=FQQ1Ciw8FQoVBAAAAA&oh=00_AQU7Vp-vlozLRFzSE37_RrJwrVzcvBFKrHNBz4P6Uh9Whw&oe=6B1B891A",
+      "siteName": "Instagram",
+      "excerpt": null
+    }
+  ],
+  "transcript": "This GitHub repo has 171,000 stars, and it makes your AI agent lazy on purpose. It's called Ponytail, the laziest senior dev in the room inside your agent. Ask for a date picker without it, 335 lines. With Ponytail, 10 because the browser already has one. Before writing code, it asks, does this need to exist? Is it already in your code base? Can it be one line? Have the code 45% fewer tokens and it never cuts validation or security. It also reviews your changes and audits your whole repo. Most important fix first. Works with Claude code, codecs and 20 agents. Comment lazy and I'll send you the link. Follow for a new dev tool every day.",
+  "transcriptLang": "en",
+  "transcriptTried": true,
+  "update": true
+}

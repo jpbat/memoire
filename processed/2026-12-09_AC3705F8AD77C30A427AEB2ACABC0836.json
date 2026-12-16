@@ -1,0 +1,31 @@
+{
+  "id": "AC3705F8AD77C30A427AEB2ACABC0836",
+  "ts": "2026-12-09T16:52:29.000Z",
+  "source": "live",
+  "type": "text",
+  "text": "https://www.instagram.com/reel/DgiVoGEIXPr/?evlk=MWI2czd3cjM5YmtqZw==",
+  "preview": {
+    "url": "https://www.instagram.com/reel/DgiVoGEIXPr/?evlk=MWI2czd3cjM5YmtqZw==",
+    "title": "Tunde Alao on Instagram: \"Leave a “yes” if you’re rebuilding your paid apps 👇 #ai #replitpartner\"",
+    "description": null
+  },
+  "urls": [
+    "https://www.instagram.com/reel/DgiVoGEIXPr/?evlk=MWI2czd3cjM5YmtqZw=="
+  ],
+  "thumb": "inbox/media/AC3705F8AD77C30A427AEB2ACABC0836_thumb.jpg",
+  "links": [
+    {
+      "url": "https://www.instagram.com/reel/DgiVoGEIXPr/?evlk=MWI2czd3cjM5YmtqZw==",
+      "kind": "page",
+      "finalUrl": "https://www.instagram.com/reel/DgiVoGEIXPr/",
+      "title": "Tunde Alao no Instagram: \"Leave a &#x201c;yes&#x201d; if you&#x2019;re rebuilding your paid apps &#x1f447;\n\n#ai #replitpartner\"",
+      "description": "1,806 likes, 155 comments - itstundeanthony a December 4, 2026: \"Leave a &#x201c;yes&#x201d; if you&#x2019;re rebuilding your paid apps &#x1f447;\n\n#ai #replitpartner\".",
+      "image": "https://scontent-lis1-1.cdninstagram.com/v/t51.82787-15/945554143_18653414899010761_618999604763421607_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=72u0jLvnV-MQ7kNvwHPlRBD&_nc_oc=AdpHyi0EGvu1VAbVQLCBdLLdnf6w6jWzKfB3AOVU74JO6LpXQmmQcsWG5wl4Zjmvv3A&_nc_zt=23&_nc_ht=scontent-lis1-1.cdninstagram.com&_nc_gid=bKBtkka_yXfoQdUJZJ7big&_nc_ss=7c789&_nc_ct=FQQ1Ciw8FQoVDgAAAA&oh=00_AQVKJLyAaAZTADdm42Gv0zMhh_ZkdXQHPR4hMKYTBMWCeA&oe=6B1F6B5A",
+      "siteName": "Instagram",
+      "excerpt": null
+    }
+  ],
+  "transcript": "Five months ago I told the internet I was canceling every single app subscription I own and rebuilding them from scratch. And so far we've saved $4,641 in annual payments. Today we're going to be replacing my link in bio page. To be honest I should have started with this one, I mean $15 a month just to show links. That's around $5 per links for me. So I started by gathering all the links I want on the page, as well as all the link in bio pages that I like from other creators. And then I made this prompt with Claude. Now I'm going to use the new replet missions feature because it plans to work with me and it also checks its own results along the way to make sure it's actually implementing it properly. Now I just have to paste my prompts, answer these questions so it knows exactly what success looks like for this project. And it created this plan for me and all I had to do was tap a proof. And no surprise of course it built it in one shot. It's literally only links. And this is what the end result looks like. I really like that it's pulling in my follower amount from TikTok and Instagram using Bright Day so I have all my links below and honestly I like the style. And the cool thing is I can keep building on this and adding unique design elements in there when I want. And that's $180 a year saved.",
+  "transcriptLang": "en",
+  "transcriptTried": true
+}

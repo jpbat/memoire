@@ -1,0 +1,31 @@
+{
+  "id": "AC2CF26E49CFB342D2D40CD5A4ED46F5",
+  "ts": "2026-12-07T13:54:25.000Z",
+  "source": "live",
+  "type": "text",
+  "text": "https://www.instagram.com/reel/Dee3pIrPENG/?lqvp=dWM1b3JtZmtrZW0=",
+  "preview": {
+    "url": "https://www.instagram.com/reel/Dee3pIrPENG/?lqvp=dWM1b3JtZmtrZW0=",
+    "title": "printpal on Instagram: \"3 tests to run for premium 3d prints #3dprinting #3dprint #3d #bambulab\"",
+    "description": null
+  },
+  "urls": [
+    "https://www.instagram.com/reel/Dee3pIrPENG/?lqvp=dWM1b3JtZmtrZW0="
+  ],
+  "thumb": "inbox/media/AC2CF26E49CFB342D2D40CD5A4ED46F5_thumb.jpg",
+  "links": [
+    {
+      "url": "https://www.instagram.com/reel/Dee3pIrPENG/?lqvp=dWM1b3JtZmtrZW0=",
+      "kind": "page",
+      "finalUrl": "https://www.instagram.com/reel/Dee3pIrPENG/",
+      "title": "printpal no Instagram: \"3 tests to run for premium 3d prints #3dprinting #3dprint #3d #bambulab\"",
+      "description": "18K likes, 27 comments - printpal.io a October 14, 2026: \"3 tests to run for premium 3d prints #3dprinting #3dprint #3d #bambulab\".",
+      "image": "https://scontent-lis1-1.cdninstagram.com/v/t51.82787-15/846394251_18099990860564355_8876529641126557173_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=v5Iw8QXUePAQ7kNvwGwb1nx&_nc_oc=AdpqbpO84p6h7ybsac3GBColbrpfvn8DdJ7ta1flLiHzuk0mgU9B14yX7cM7H-n2F3I&_nc_zt=23&_nc_ht=scontent-lis1-1.cdninstagram.com&_nc_gid=tDKa2eOdPCV3_uKiwp8sxQ&_nc_ss=7c789&_nc_ct=FQQ1Ciw8FQoVBAAAAA&oh=00_AQX-xn0xOqVd-Gv8aWIPB_JVx7hkRMK_LCqvvrbDXfGqaw&oe=6B1C8F6C",
+      "siteName": "Instagram",
+      "excerpt": null
+    }
+  ],
+  "transcript": "Three simple tests for best surface settings you need to print. First is this ironing test that you can download on Print Pal. Print it, pick the best result, and put the number on left into ironing speed, the one on the bottom to flow, and now it's perfect. Next, run this initial layer flow test. Then find the best result and put it in the slicer and for the best top layer. Print this, then find the best result and put it into the top surface flow ratio. Now your prints will look premium from a mile away.",
+  "transcriptLang": "en",
+  "transcriptTried": true
+}

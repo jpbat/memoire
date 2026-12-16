@@ -1,0 +1,27 @@
+{
+  "id": "AC34EE68A26B5A264F23B444347B04DE",
+  "ts": "2026-09-29T22:07:08.000Z",
+  "source": "history",
+  "type": "text",
+  "text": "https://chatgpt.com/share/6abc367d-26ac-83ed-b4c6-9a2c08c0ecb2?ogimg=plain",
+  "preview": {
+    "url": "https://chatgpt.com/share/6abc367d-26ac-83ed-b4c6-9a2c08c0ecb2?ogimg=plain",
+    "title": "Check out this chat",
+    "description": "ChatGPT helps you get answers, find inspiration, and be more productive."
+  },
+  "urls": [
+    "https://chatgpt.com/share/6abc367d-26ac-83ed-b4c6-9a2c08c0ecb2?ogimg=plain"
+  ],
+  "links": [
+    {
+      "url": "https://chatgpt.com/share/6abc367d-26ac-83ed-b4c6-9a2c08c0ecb2?ogimg=plain",
+      "kind": "page",
+      "finalUrl": "https://chatgpt.com/share/6abc367d-26ac-83ed-b4c6-9a2c08c0ecb2?ogimg=plain",
+      "title": "Check out this chat",
+      "description": "Here",
+      "image": "https://ogimg.chatgpt.com/conversation/6abc367d-26ac-83ed-b4c6-9a2c08c0ecb2/title_plain_v1.png?renderer=lightweight&backend=resvg",
+      "siteName": "ChatGPT",
+      "excerpt": "Check out this chat Check out this chat"
+    }
+  ]
+}

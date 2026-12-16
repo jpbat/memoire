@@ -1,0 +1,31 @@
+{
+  "id": "AC44A4C548AC2A14C11397E585B2760C",
+  "ts": "2026-12-06T20:25:05.000Z",
+  "source": "history",
+  "type": "text",
+  "text": "https://www.instagram.com/reel/Dgis35ShrZf/?lqvp=MTB1OTV6cWlpdXNxZw==",
+  "preview": {
+    "url": "https://www.instagram.com/reel/Dgis35ShrZf/?lqvp=MTB1OTV6cWlpdXNxZw==",
+    "title": "Jake Austin | AI & ChatGPT on Instagram: \"Comment \"TOKENS\" and I'll send you the full guide. Here's how I stop burning through Claude tokens: Anthropic's advisor setup. Sonnet codes, Opus plans and solves the hard stuff, Haiku does the small searches. #claudeadvisor #claudeopus #claudecode #aitokens\"",
+    "description": null
+  },
+  "urls": [
+    "https://www.instagram.com/reel/Dgis35ShrZf/?lqvp=MTB1OTV6cWlpdXNxZw=="
+  ],
+  "links": [
+    {
+      "url": "https://www.instagram.com/reel/Dgis35ShrZf/?lqvp=MTB1OTV6cWlpdXNxZw==",
+      "kind": "page",
+      "finalUrl": "https://www.instagram.com/reel/Dgis35ShrZf/",
+      "title": "Jake Austin | AI & ChatGPT no Instagram: \"Comment \"TOKENS\" and I'll send you the full guide.\n\nHere's how I stop burning through Claude tokens: Anthropic's advisor setup. Sonnet codes, Opus plans and solves the hard stuff, Haiku does the small searches.\n\n#claudeadvisor #claudeopus #claudecode #aitokens\"",
+      "description": "3,026 likes, 1,004 comments - studyingwithjake a December 4, 2026: \"Comment \"TOKENS\" and I'll send you the full guide.\n\nHere's how I stop burning through Claude tokens: Anthropic's advisor setup. Sonnet codes, Opus plans and solves the hard stuff, Haiku does the small searches.\n\n#claudeadvisor #claudeopus #claudecode #aitokens\".",
+      "image": "https://scontent-lis1-1.cdninstagram.com/v/t51.82787-15/939964214_17922339723496243_4924890147275718587_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=D5ffUofNBzwQ7kNvwEQhHzi&_nc_oc=AdoXUwIB3sq24wQuMY-O9fiXVE6hQXL1RvN6C2PwGO_ZWEp1OGyVL9jAWauHzDPenco&_nc_zt=23&_nc_ht=scontent-lis1-1.cdninstagram.com&_nc_gid=1bnQQWJSaAqXb_LK3XzdKQ&_nc_ss=7c789&_nc_ct=FQQ1Ciw8FQoVDAAAAA&oh=00_AQWdDz8_XFKD5O79km6xP4fSvgWwS5uyoutflpaxOLiDjQ&oe=6B1B8B43",
+      "siteName": "Instagram",
+      "excerpt": null
+    }
+  ],
+  "transcript": "If you use Clawed, chances are you're burning through tokens by using Opus for everything. And Anthropic now has an official setup that lets you run all three models at once and it cuts usage by 50%. So here's how you can set this up yourself so you stop wasting usage. First, set Sonnet as your main model. So in Clawed code, type slash model Sonnet and Sonnet becomes the one writing and running all your code. Now here's where most people go wrong. Instead of just running Clawed, type slash advisor Opus and this turns on Anthropic's advisor tool. So now Opus stops touching the code and it only jumps in on the hard parts like writing the plan, fixing the error that keeps coming back, or checking the work once it's done. Then point your sub agents at Haiku. So in your settings, set Clawed code sub agent model to Haiku and now all the small stuff like searching files and reading web pages runs on the cheapest model. And now Opus only ever runs on the parts that actually matter. So everything else goes to Sonnet and Haiku, which means you stop paying Opus prices for everything and your limit will last way longer. And if you wanna install this for yourself, I built a full guide to do it. Just follow me and comment tokens and I'll send it over.",
+  "transcriptLang": "en",
+  "transcriptTried": true,
+  "update": true
+}

@@ -1,0 +1,31 @@
+{
+  "id": "ACDCD6E062AC1C8A7B09E5E8E476F9CF",
+  "ts": "2026-12-07T11:58:42.000Z",
+  "source": "live",
+  "type": "text",
+  "text": "https://www.instagram.com/reel/DgAYFuJRU5z/?dmpr=MXBnZ3c1M3Q1NDQ5Yw==",
+  "preview": {
+    "url": "https://www.instagram.com/reel/DgAYFuJRU5z/?dmpr=MXBnZ3c1M3Q1NDQ5Yw==",
+    "title": "Instagram",
+    "description": null
+  },
+  "urls": [
+    "https://www.instagram.com/reel/DgAYFuJRU5z/?dmpr=MXBnZ3c1M3Q1NDQ5Yw=="
+  ],
+  "thumb": "inbox/media/ACDCD6E062AC1C8A7B09E5E8E476F9CF_thumb.jpg",
+  "links": [
+    {
+      "url": "https://www.instagram.com/reel/DgAYFuJRU5z/?dmpr=MXBnZ3c1M3Q1NDQ5Yw==",
+      "kind": "page",
+      "finalUrl": "https://www.instagram.com/reel/DgAYFuJRU5z/",
+      "title": "Instagram",
+      "description": null,
+      "image": null,
+      "siteName": null,
+      "excerpt": null
+    }
+  ],
+  "transcript": "New York people don't want tourists to know this.",
+  "transcriptLang": "en",
+  "transcriptTried": true
+}

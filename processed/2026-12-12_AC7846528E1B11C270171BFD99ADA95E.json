@@ -1,0 +1,43 @@
+{
+  "id": "AC7846528E1B11C270171BFD99ADA95E",
+  "ts": "2026-12-12T02:08:42.000Z",
+  "source": "live",
+  "type": "text",
+  "text": "https://www.instagram.com/p/DgccqbNkQO2/?img_index=9&avpt=MXhteTFmZnI1MmFucw==",
+  "preview": {
+    "url": "https://www.instagram.com/p/DgccqbNkQO2/?img_index=9&avpt=MXhteTFmZnI1MmFucw==",
+    "title": "Fernando DS on Instagram: \"Comenta REPOS que eu te mando os 10 links e um guia pra colocar cada um pra rodar. A maioria das pessoas ainda usa IA só numa janela de chat. Enquanto isso, algumas das ferramentas mais fortes estão no GitHub, de graça. São 10 repositórios, do mais simples ao mais poderoso: começa com um que baixa vídeo de qualquer rede e termina com uma empresa inteira tocada por agentes. O primeiro é o que roda por trás do meu sistema pra baixar referência. Salva pra montar no fim de semana.\"",
+    "description": null
+  },
+  "urls": [
+    "https://www.instagram.com/p/DgccqbNkQO2/?img_index=9&avpt=MXhteTFmZnI1MmFucw=="
+  ],
+  "thumb": "inbox/media/AC7846528E1B11C270171BFD99ADA95E_thumb.jpg",
+  "links": [
+    {
+      "url": "https://www.instagram.com/p/DgccqbNkQO2/?img_index=9&avpt=MXhteTFmZnI1MmFucw==",
+      "kind": "page",
+      "finalUrl": "https://www.instagram.com/p/DgccqbNkQO2/?img_index=9",
+      "title": "Fernando DS no Instagram: \"Comenta REPOS que eu te mando os 10 links e um guia pra colocar cada um pra rodar.\n\nA maioria das pessoas ainda usa IA s&#xf3; numa janela de chat. Enquanto isso, algumas das ferramentas mais fortes est&#xe3;o no GitHub, de gra&#xe7;a.\n\nS&#xe3;o 10 reposit&#xf3;rios, do mais simples ao mais poderoso: come&#xe7;a com um que baixa v&#xed;deo de qualquer rede e termina com uma empresa inteira tocada por agentes.\n\nO primeiro &#xe9; o que roda por tr&#xe1;s do meu sistema pra baixar refer&#xea;ncia.\n\nSalva pra montar no fim de semana.\"",
+      "description": "1,019 likes, 600 comments - fernanndods a December 2, 2026: \"Comenta REPOS que eu te mando os 10 links e um guia pra colocar cada um pra rodar.\n\nA maioria das pessoas ainda usa IA s&#xf3; numa janela de chat. Enquanto isso, algumas das ferramentas mais fortes est&#xe3;o no GitHub, de gra&#xe7;a.\n\nS&#xe3;o 10 reposit&#xf3;rios, do mais simples ao mais poderoso: come&#xe7;a com um que baixa v&#xed;deo de qualquer rede e termina com uma empresa inteira tocada por agentes.\n\nO primeiro &#xe9; o que roda por tr&#xe1;s do meu sistema pra baixar refer&#xea;ncia.\n\nSalva pra montar no fim de semana.\".",
+      "image": "https://scontent-lis1-1.cdninstagram.com/v/t51.82787-15/938707797_18095453915704444_6482003839517388330_n.jpg?stp=c216.0.648.648a_dst-jpg_e35_s640x640_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=qVA4E678yLcQ7kNvwEJWltd&_nc_oc=AdrrdIzS_qH4ZvYnmZiFGptvY7AyxVkeWf_MLHRuaqsMZ5e-bpAgYNZZlSUXNnIXH0s&_nc_zt=23&_nc_ht=scontent-lis1-1.cdninstagram.com&_nc_gid=rdkH7g8P7Eb8YyVPaKzkdA&_nc_ss=7cb8c&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQV5AqGsI3m6exoELLHCoLmuqTPclnd8ON3BeqN6PxLQRQ&oe=6B2279C9",
+      "siteName": "Instagram",
+      "excerpt": null
+    }
+  ],
+  "transcriptError": "ERROR: [Instagram] DgccmqJxtLa: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U",
+  "transcriptTried": true,
+  "imagesTried": true,
+  "images": [
+    "inbox/media/AC7846528E1B11C270171BFD99ADA95E_carousel/01.jpg",
+    "inbox/media/AC7846528E1B11C270171BFD99ADA95E_carousel/02.jpg",
+    "inbox/media/AC7846528E1B11C270171BFD99ADA95E_carousel/03.jpg",
+    "inbox/media/AC7846528E1B11C270171BFD99ADA95E_carousel/04.jpg",
+    "inbox/media/AC7846528E1B11C270171BFD99ADA95E_carousel/05.jpg",
+    "inbox/media/AC7846528E1B11C270171BFD99ADA95E_carousel/06.jpg",
+    "inbox/media/AC7846528E1B11C270171BFD99ADA95E_carousel/07.jpg",
+    "inbox/media/AC7846528E1B11C270171BFD99ADA95E_carousel/08.jpg",
+    "inbox/media/AC7846528E1B11C270171BFD99ADA95E_carousel/09.jpg",
+    "inbox/media/AC7846528E1B11C270171BFD99ADA95E_carousel/10.jpg"
+  ]
+}

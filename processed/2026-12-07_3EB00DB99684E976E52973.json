@@ -1,0 +1,30 @@
+{
+  "id": "3EB00DB99684E976E52973",
+  "ts": "2026-12-07T03:18:47.000Z",
+  "source": "live",
+  "type": "text",
+  "text": "https://www.instagram.com/reel/DRRvc2JgCNC/?avpt=b2R0Y2t1YzQ1MTlj",
+  "preview": {
+    "url": "https://www.instagram.com/reel/DRRvc2JgCNC/?avpt=b2R0Y2t1YzQ1MTlj",
+    "title": "www.instagram.com",
+    "description": "https://www.instagram.com/reel/DRRvc2JgCNC/?avpt=b2R0Y2t1YzQ1MTlj"
+  },
+  "urls": [
+    "https://www.instagram.com/reel/DRRvc2JgCNC/?avpt=b2R0Y2t1YzQ1MTlj"
+  ],
+  "links": [
+    {
+      "url": "https://www.instagram.com/reel/DRRvc2JgCNC/?avpt=b2R0Y2t1YzQ1MTlj",
+      "kind": "page",
+      "finalUrl": "https://www.instagram.com/reel/DRRvc2JgCNC/",
+      "title": "Instagram",
+      "description": null,
+      "image": null,
+      "siteName": null,
+      "excerpt": null
+    }
+  ],
+  "transcript": "(sem fala, só música)",
+  "transcriptLang": "en",
+  "transcriptTried": true
+}

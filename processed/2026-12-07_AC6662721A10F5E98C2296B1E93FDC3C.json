@@ -1,0 +1,40 @@
+{
+  "id": "AC6662721A10F5E98C2296B1E93FDC3C",
+  "ts": "2026-12-07T22:30:24.000Z",
+  "source": "live",
+  "type": "text",
+  "text": "https://www.instagram.com/p/DgD79J3JUo1/?img_index=3&dmpr=MTE3bnZ1eHoxNjV5ag==",
+  "preview": {
+    "url": "https://www.instagram.com/p/DgD79J3JUo1/?img_index=3&dmpr=MTE3bnZ1eHoxNjV5ag==",
+    "title": "𝙋𝟯 on Instagram: \"O guia completo da platina de GTA VI chegou! 🏆 Separamos tudo por categoria: história e secundárias, roubos e assaltos, colecionáveis, atividades e mapa. Deslize, salve o post e vá riscando a lista conforme joga. Qual troféu você acha que vai ser o mais difícil? Comenta aí Siga a @p3.news para ver tudo sobre o GTA VI. #GTA6 #GTAVI #Platina #Trofeus #P3News\"",
+    "description": null
+  },
+  "urls": [
+    "https://www.instagram.com/p/DgD79J3JUo1/?img_index=3&dmpr=MTE3bnZ1eHoxNjV5ag=="
+  ],
+  "thumb": "inbox/media/AC6662721A10F5E98C2296B1E93FDC3C_thumb.jpg",
+  "links": [
+    {
+      "url": "https://www.instagram.com/p/DgD79J3JUo1/?img_index=3&dmpr=MTE3bnZ1eHoxNjV5ag==",
+      "kind": "page",
+      "finalUrl": "https://www.instagram.com/p/DgD79J3JUo1/?img_index=3",
+      "title": "&#x1d64b;&#x1d7ef; no Instagram: \"O guia completo da platina de GTA VI chegou! &#x1f3c6;\n\nSeparamos tudo por categoria: hist&#xf3;ria e secund&#xe1;rias, roubos e assaltos, colecion&#xe1;veis, atividades e mapa.\n\nDeslize, salve o post e v&#xe1; riscando a lista conforme joga.\n\nQual trof&#xe9;u voc&#xea; acha que vai ser o mais dif&#xed;cil? Comenta a&#xed;\n\nSiga a @p3.news para ver tudo sobre o GTA VI.\n\n#GTA6 #GTAVI #Platina #Trofeus #P3News\"",
+      "description": "11K likes, 190 comments - p3.news a November 22, 2026: \"O guia completo da platina de GTA VI chegou! &#x1f3c6;\n\nSeparamos tudo por categoria: hist&#xf3;ria e secund&#xe1;rias, roubos e assaltos, colecion&#xe1;veis, atividades e mapa.\n\nDeslize, salve o post e v&#xe1; riscando a lista conforme joga.\n\nQual trof&#xe9;u voc&#xea; acha que vai ser o mais dif&#xed;cil? Comenta a&#xed;\n\nSiga a @p3.news para ver tudo sobre o GTA VI.\n\n#GTA6 #GTAVI #Platina #Trofeus #P3News\".",
+      "image": "https://scontent-lis1-1.cdninstagram.com/v/t51.82787-15/915547946_18119667356615915_1795886699014730533_n.webp?stp=c288.0.864.864a_dst-jpg_e35_s640x640_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=DNWkaLprwiEQ7kNvwGGwMW-&_nc_oc=AdqC8x97CfO5t7Lbq14OJNJ-YIzrlZ7ZXTRIZQWNXSAeEIePJkALWwzuHvJSahbfR3I&_nc_zt=23&_nc_ht=scontent-lis1-1.cdninstagram.com&_nc_gid=c8jiRElH0igxGNzpOqPuQg&_nc_ss=7c789&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWPkCneU0XfHMOqPwr83uaczWzIgx_h9nUeCaoOwUMXpA&oe=6B1D0A3E",
+      "siteName": "Instagram",
+      "excerpt": null
+    }
+  ],
+  "transcriptError": "ERROR: [Instagram] DgD3BPjpY0v: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U",
+  "transcriptTried": true,
+  "imagesTried": true,
+  "images": [
+    "inbox/media/AC6662721A10F5E98C2296B1E93FDC3C_carousel/01.webp",
+    "inbox/media/AC6662721A10F5E98C2296B1E93FDC3C_carousel/02.webp",
+    "inbox/media/AC6662721A10F5E98C2296B1E93FDC3C_carousel/03.webp",
+    "inbox/media/AC6662721A10F5E98C2296B1E93FDC3C_carousel/04.webp",
+    "inbox/media/AC6662721A10F5E98C2296B1E93FDC3C_carousel/05.webp",
+    "inbox/media/AC6662721A10F5E98C2296B1E93FDC3C_carousel/06.webp",
+    "inbox/media/AC6662721A10F5E98C2296B1E93FDC3C_carousel/07.webp"
+  ]
+}
