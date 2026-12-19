@@ -326,14 +326,19 @@ const SYN_GROUPS = [
 const SYN = new Map();
 for (const g of SYN_GROUPS) { const ws = g.split(' '); for (const w of ws) SYN.set(w, ws); }
 const stem = w => w.length > 4 ? w.replace(/(oes|aes|ns|es|s)$/, '') : w;
+// edit distance with swapped neighbours counting as one edit ("jgoo" -> "jogo"); stops early past max
 function lev(a, b, max) {
   if (Math.abs(a.length - b.length) > max) return max + 1;
-  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  let pp = null, prev = Array.from({ length: b.length + 1 }, (_, j) => j);
   for (let i = 1; i <= a.length; i++) {
     const cur = [i]; let best = i;
-    for (let j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); best = Math.min(best, cur[j]); }
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (pp && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) cur[j] = Math.min(cur[j], pp[j - 2] + 1);
+      best = Math.min(best, cur[j]);
+    }
     if (best > max) return max + 1;
-    prev = cur;
+    pp = prev; prev = cur;
   }
   return prev[b.length];
 }
@@ -350,9 +355,10 @@ function termScore(t, h) {
   if (h.text.includes(t)) return 3;
   const st = stem(t), alts = new Set([st, ...(SYN.get(t) || SYN.get(st) || [])].map(stem));
   for (const w of h.words) if (alts.has(stem(w))) { matchedWords.add(w); return 2; }
-  const max = t.length >= 7 ? 2 : t.length >= 4 ? 1 : 0;
+  const max = t.length >= 8 ? 2 : t.length >= 4 ? 1 : 0;
   if (!max) return 0;
-  for (const w of h.words) if (w.length >= 3 && lev(t, w, max) <= max) { matchedWords.add(w); return 1; }
+  // compare singular forms too, so "recita" finds "receitas"
+  for (const w of h.words) if (w.length >= 3 && (lev(t, w, max) <= max || lev(st, stem(w), max) <= max)) { matchedWords.add(w); return 1; }
   return 0;
 }
 
