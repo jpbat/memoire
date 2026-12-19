@@ -26,5 +26,7 @@
   ],
   "transcript": "Claude just killed 3D modeling. This free GitHub repo lets 3D print anything. Just tell Claude what you want. Type, make me a coffee mug with a big handle. Claude builds it in 3D, right in front of you. It shapes the cup, hollows it out, and adds the handle. It checks the walls are thick enough to print. Then, send it right to your 3D printer to build. In three days, almost 10,000 people saved this repo. Comment, print, and I'll send it over.",
   "transcriptLang": "en",
-  "transcriptTried": true
+  "transcriptTried": true,
+  "ogTried": true,
+  "ogThumb": "inbox/media/AC59B8844F4E97074AC82496A2CB83DF_og.jpg"
 }

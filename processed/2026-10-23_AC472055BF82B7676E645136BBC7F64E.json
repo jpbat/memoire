@@ -27,5 +27,7 @@
   "imagesTried": true,
   "imagesError": "[instagram][error] HttpError: '400 Bad Request' for 'https://www.instagram.com/api/v1/media/4013524573255557857/info/'",
   "transcriptError": "ERROR: [Instagram] Dey51W2MuLh: Video info extraction failed: HTTP Error 400: Bad Request (caused by <HTTPError 400: Bad Request>)",
-  "transcriptTried": true
+  "transcriptTried": true,
+  "ogTried": true,
+  "ogThumbError": "no og:image"
 }

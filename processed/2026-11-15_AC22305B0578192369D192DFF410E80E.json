@@ -27,5 +27,7 @@
   "transcript": "Thanks for watching!",
   "transcriptLang": "en",
   "transcriptTried": true,
-  "update": true
+  "update": true,
+  "ogTried": true,
+  "ogThumb": "inbox/media/AC22305B0578192369D192DFF410E80E_og.jpg"
 }

@@ -27,5 +27,7 @@
   "transcript": "This GitHub repo has 171,000 stars, and it makes your AI agent lazy on purpose. It's called Ponytail, the laziest senior dev in the room inside your agent. Ask for a date picker without it, 335 lines. With Ponytail, 10 because the browser already has one. Before writing code, it asks, does this need to exist? Is it already in your code base? Can it be one line? Have the code 45% fewer tokens and it never cuts validation or security. It also reviews your changes and audits your whole repo. Most important fix first. Works with Claude code, codecs and 20 agents. Comment lazy and I'll send you the link. Follow for a new dev tool every day.",
   "transcriptLang": "en",
   "transcriptTried": true,
-  "update": true
+  "update": true,
+  "ogTried": true,
+  "ogThumb": "inbox/media/ACAC8488137E5CE12ADA8D7A702607A6_og.jpg"
 }

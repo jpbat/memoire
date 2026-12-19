@@ -26,5 +26,7 @@
   ],
   "transcript": "(sem fala, só música)",
   "transcriptLang": "en",
-  "transcriptTried": true
+  "transcriptTried": true,
+  "ogTried": true,
+  "ogThumbError": "no og:image"
 }

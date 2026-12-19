@@ -27,5 +27,7 @@
   ],
   "transcript": "This free GitHub repo turns your $20 cloud plan into the $100 max plan. And with two more free plugins, you can cut your usage by more than half. So if you're using cloud code without these, you're wasting a huge chunk of the plan you already pay for. Because every time you start a new session, cloud burns so many tokens trying to understand the same project over and over again. Which is probably why you keep having to drop down a model or wait for your usage limits to reset. So the first one is Graphify, and it completely stops that. It turns your entire folder into a map of how everything actually connects. So cloud stops rereading every single file. And this one's just crossed 150,000 stars on GitHub. Number two is RTK. When cloud runs commands on your computer, it spits out loads of messy text. And RTK cleans it up before cloud ever reads it. And this one saves up to 90% of your usage on everyday commands. Number three is Ponytail. And it basically makes cloud write the shortest code that works without cutting any corners. So now you can keep using the best models for way longer, without ever paying for the $100 Max Plan. If you comment, Claude, I'll send you the links to all three plus a full setup.",
   "transcriptLang": "en",
-  "transcriptTried": true
+  "transcriptTried": true,
+  "ogTried": true,
+  "ogThumb": "inbox/media/ACFB5C6667B1B20A52DCD07BDD48BCA1_og.jpg"
 }

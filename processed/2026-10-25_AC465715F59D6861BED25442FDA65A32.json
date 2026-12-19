@@ -27,5 +27,7 @@
   "transcript": "This GitHub repo has 51,000 stars and it got its creator hired. It's called AI Job Search by Mads Lawrence. After a layoff, Mads turned Cloud Code into a job hunting machine. 69 applications, 20 interviews, one signed contract. It searches job boards and ranks every posting by how well it fits you. Pick one and it tailors your CV and writes the cover letter. Then a second agent reviews both and the drafts get revised. It checks your PDF the way hiring software reads it and it never invents experience. Then it preps you for the interview with a mock round built on Cloud Code. Fork it, run setup and you're set. Comment, jobs and I'll send you the link. Follow for new DevTool every day.",
   "transcriptLang": "en",
   "transcriptTried": true,
-  "update": true
+  "update": true,
+  "ogTried": true,
+  "ogThumb": "inbox/media/AC465715F59D6861BED25442FDA65A32_og.jpg"
 }

@@ -12,5 +12,7 @@
       "url": "https://go.tieplayer.com/Tournaments/OpenDLCozinhasMiele/tieplayer",
       "error": "HTTP 403"
     }
-  ]
+  ],
+  "ogTried": true,
+  "ogThumbError": "no image"
 }

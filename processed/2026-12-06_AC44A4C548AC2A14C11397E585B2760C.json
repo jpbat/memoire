@@ -27,5 +27,7 @@
   "transcript": "If you use Clawed, chances are you're burning through tokens by using Opus for everything. And Anthropic now has an official setup that lets you run all three models at once and it cuts usage by 50%. So here's how you can set this up yourself so you stop wasting usage. First, set Sonnet as your main model. So in Clawed code, type slash model Sonnet and Sonnet becomes the one writing and running all your code. Now here's where most people go wrong. Instead of just running Clawed, type slash advisor Opus and this turns on Anthropic's advisor tool. So now Opus stops touching the code and it only jumps in on the hard parts like writing the plan, fixing the error that keeps coming back, or checking the work once it's done. Then point your sub agents at Haiku. So in your settings, set Clawed code sub agent model to Haiku and now all the small stuff like searching files and reading web pages runs on the cheapest model. And now Opus only ever runs on the parts that actually matter. So everything else goes to Sonnet and Haiku, which means you stop paying Opus prices for everything and your limit will last way longer. And if you wanna install this for yourself, I built a full guide to do it. Just follow me and comment tokens and I'll send it over.",
   "transcriptLang": "en",
   "transcriptTried": true,
-  "update": true
+  "update": true,
+  "ogTried": true,
+  "ogThumb": "inbox/media/AC44A4C548AC2A14C11397E585B2760C_og.jpg"
 }

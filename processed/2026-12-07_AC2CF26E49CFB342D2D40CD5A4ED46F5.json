@@ -27,5 +27,7 @@
   ],
   "transcript": "Three simple tests for best surface settings you need to print. First is this ironing test that you can download on Print Pal. Print it, pick the best result, and put the number on left into ironing speed, the one on the bottom to flow, and now it's perfect. Next, run this initial layer flow test. Then find the best result and put it in the slicer and for the best top layer. Print this, then find the best result and put it into the top surface flow ratio. Now your prints will look premium from a mile away.",
   "transcriptLang": "en",
-  "transcriptTried": true
+  "transcriptTried": true,
+  "ogTried": true,
+  "ogThumb": "inbox/media/AC2CF26E49CFB342D2D40CD5A4ED46F5_og.jpg"
 }

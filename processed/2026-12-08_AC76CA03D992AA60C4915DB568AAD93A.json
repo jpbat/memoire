@@ -21,5 +21,7 @@
   ],
   "transcript": "A função passar a ferro deixa o topo da impressão 3D liso como peça injetada, mas vem regulada errado. No Orca Slicer, Bambu Studio, Prusa Slicer e Cura, ela aparece como passar a ferro em gomagem ou ironing. Feita a última camada plana, o bico quente passa de novo sem subir. Ele solta um fio mínimo de plástico que fecha as linhas. Quase todo mundo testa uma vez e desiste. O padrão antigo de fábrica vem em 10% de fluxo a 30 mm por segundo. Nas impressoras rápidas atuais, falta plástico nos vãos. O topo sai seco, áspero e arranhado. Em PLA, suba o fluxo de engomagem para cerca de 20% e 2% a 30%. Passe a velocidade para 60 a 80 mm por segundo. Com espaçamento de 0,15 mm, o plástico nivela tudo e cria acabamento de fábrica. E o melhor jeito de ganhar dinheiro com impressão 3D está no link da bio.",
   "transcriptLang": "pt",
-  "transcriptTried": true
+  "transcriptTried": true,
+  "ogTried": true,
+  "ogThumb": "inbox/media/AC76CA03D992AA60C4915DB568AAD93A_og.jpg"
 }

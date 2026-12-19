@@ -27,5 +27,7 @@
   ],
   "transcript": "New York people don't want tourists to know this.",
   "transcriptLang": "en",
-  "transcriptTried": true
+  "transcriptTried": true,
+  "ogTried": true,
+  "ogThumbError": "no og:image"
 }
