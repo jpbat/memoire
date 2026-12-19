@@ -28,4 +28,6 @@ Uma ou duas frases sobre os temas dominantes da semana.
 
 2. `{{OUT_TXT}}`: a versão curta para o WhatsApp, com no máximo 1200 caracteres. Começa por "🤖 *Resumo da semana {{WEEK}}*". Usa formatação de WhatsApp (*negrito*, listas com "• "), sem markdown de cabeçalhos nem links longos. Dá 3 a 6 destaques e uma linha final: "Resumo completo em digests/{{WEEK}}.md".
 
+Itens marcados ⭐ foram destacados pelo utilizador: põe-nos primeiro e inclui-os sempre nos destaques da versão curta. Se um item tiver "nota do utilizador", tem-na em conta.
+
 Nunca copies passwords, tokens, códigos ou números de telefone. No fim responde só com `ok`.

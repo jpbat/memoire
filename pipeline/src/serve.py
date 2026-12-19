@@ -11,29 +11,41 @@
 import json
 import os
 import re
+import secrets
+import subprocess
 import sys
 import threading
 import time
+from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 WEB = os.path.join(ROOT, 'web')
 PORT = int(os.environ.get('MEMOIRE_PORT', '8780'))
-LOG = os.path.join(ROOT, 'logs', 'serve.log')
 TAILNET_HOST = 'whitetower.taila31d1c.ts.net'
 
 
-def data_dir():
+def config():
     try:
         with open(os.path.join(ROOT, 'config.json'), encoding='utf-8') as f:
-            return json.load(f).get('dataDir') or 'C:/src/memoire'
+            return json.load(f)
     except Exception:
-        return 'C:/src/memoire'
+        return {}
 
 
+def data_dir():
+    return os.environ.get('KB_DATA_DIR') or config().get('dataDir') or 'C:/src/memoire'
+
+
+# Código no repositório; logs (e segredos, node_modules...) na pasta de runtime, fora do Drive.
+RUNTIME = os.environ.get('KB_RUNTIME_DIR') or config().get('runtimeDir') or ROOT
+LOG = os.path.join(RUNTIME, 'logs', 'serve.log')
 DASHBOARD = os.path.join(data_dir(), 'dashboard.html')
+INDEX = os.path.join(data_dir(), 'index.json')
+MESSAGES = os.path.join(data_dir(), 'inbox', 'messages.jsonl')
+EDITS = os.path.join(data_dir(), 'state', 'edits.json')
 # Cartões arquivados: {id: data ISO}. Fica em state/ (fora do que o build gera), por isso sobrevive
 # aos builds e vale para todos os aparelhos. O build também o lê, para as cópias estáticas.
 # As estrelas (cartões destacados) seguem o mesmo padrão em state/starred.json.
@@ -56,6 +68,8 @@ MANIFEST = json.dumps({
     'start_url': '/',
     'scope': '/',
     'display': 'standalone',
+    # Aparece no menu "Partilhar" do Android: o link vai direto para a fila de análise (/share).
+    'share_target': {'action': '/share', 'method': 'GET', 'params': {'title': 'title', 'text': 'text', 'url': 'url'}},
     'background_color': THEME_LIGHT,
     'theme_color': THEME_LIGHT,
     'icons': [
@@ -103,6 +117,91 @@ FILES = {  # caminho servido -> (ficheiro em web/, tipo)
 
 last_good = {'mtime': None, 'page': None}
 
+# ---- Miniaturas: só as imagens que o index.json referencia (inbox/ tem outras coisas) ----
+thumbs_cache = {'mtime': None, 'set': frozenset()}
+THUMB_RE = re.compile(r'^inbox/media/[A-Za-z0-9_-]+(/[A-Za-z0-9_-]+)?\.(jpe?g|png|webp)$', re.I)
+IMG_TYPES = {'jpg': 'image/jpeg', 'jpeg': 'image/jpeg', 'png': 'image/png', 'webp': 'image/webp'}
+
+
+def allowed_thumbs():
+    try:
+        mtime = os.path.getmtime(INDEX)
+        if mtime != thumbs_cache['mtime']:
+            with open(INDEX, encoding='utf-8') as f:
+                items = json.load(f)
+            thumbs_cache.update(mtime=mtime, set=frozenset(i['thumb'] for i in items if isinstance(i.get('thumb'), str) and THUMB_RE.match(i['thumb'])))
+    except (OSError, ValueError):
+        pass
+    return thumbs_cache['set']
+
+
+# ---- Guardar a partir da app (menu Partilhar ou botão +) ----
+# Escreve no inbox/messages.jsonl como o listener do WhatsApp e corre a análise rápida (run-hourly.ps1 -Quick)
+# pouco depois. Se outra execução estiver a correr (exit 5), tenta outra vez daqui a 2 minutos.
+save_lock = threading.Lock()
+quick = {'timer': None, 'running': False, 'again': False}
+URL_RE = re.compile(r'https?://[^\s<>"\']+')
+
+
+def save_text(text):
+    text = (text or '').strip()[:4000]
+    if not text:
+        return None
+    urls = list(dict.fromkeys(u.rstrip('),.;!?') for u in URL_RE.findall(text)))
+    rec = {
+        'id': 'APP' + secrets.token_hex(8).upper(),
+        'ts': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z'),
+        'source': 'app', 'type': 'text', 'text': text, 'urls': urls,
+    }
+    with save_lock:
+        with open(MESSAGES, 'a', encoding='utf-8') as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + '\n')
+    log('guardado pela app:', rec['id'], text[:100])
+    schedule_quick(30)
+    return rec
+
+
+def schedule_quick(delay):
+    if config().get('quickRun') is False:
+        return
+    with save_lock:
+        if quick['running']:
+            quick['again'] = True
+            return
+        if quick['timer']:
+            quick['timer'].cancel()
+        quick['timer'] = threading.Timer(delay, run_quick)
+        quick['timer'].daemon = True
+        quick['timer'].start()
+
+
+def run_quick():
+    with save_lock:
+        quick.update(running=True, again=False, timer=None)
+    code = None
+    try:
+        code = subprocess.run(['powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
+                               os.path.join(ROOT, 'run-hourly.ps1'), '-Quick'], cwd=ROOT,
+                              creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0), timeout=3600).returncode
+    except Exception as e:  # noqa: BLE001
+        log('análise rápida falhou:', e)
+    log('análise rápida terminou (exit %s)' % code)
+    with save_lock:
+        quick['running'] = False
+        again = quick['again']
+    if code == 5:
+        schedule_quick(120)
+    elif again:
+        schedule_quick(30)
+
+
+SAVED_PAGE = '''<!DOCTYPE html><html lang="pt-PT"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Memórias</title>
+<meta http-equiv="refresh" content="1;url=/#guardado">
+<style>body{font:16px system-ui,sans-serif;display:grid;place-items:center;height:100vh;margin:0;background:#f4f2ee;color:#1c1b19}
+@media (prefers-color-scheme:dark){body{background:#121212;color:#eeece8}}</style></head>
+<body><p>%s</p></body></html>'''
+
 
 def log(*a):
     print(time.strftime('[%Y-%m-%d %H:%M:%S]'), *a, flush=True)
@@ -121,7 +220,8 @@ def page():
         except OSError:
             html = ''
         if html.rstrip().endswith('</html>'):
-            html = html.replace('</head>', PWA_HEAD + '</head>', 1)
+            version = '<script>window.MEMORIAS_VERSION=%d;</script>' % int(mtime)
+            html = html.replace('</head>', PWA_HEAD + version + '</head>', 1)
             last_good.update(mtime=mtime, page=html.encode('utf-8'))
             return last_good['page']
         time.sleep(0.3)
@@ -175,6 +275,32 @@ class H(BaseHTTPRequestHandler):
             with marks_lock:
                 body = json.dumps(read_marks(MARKS[path][0])).encode('utf-8')
             return self.send(200, body, 'application/json')
+        if path == '/api/version':
+            try:
+                v = int(os.path.getmtime(DASHBOARD))
+            except OSError:
+                v = 0
+            return self.send(200, json.dumps({'v': v}).encode('utf-8'), 'application/json')
+        if path == '/api/edit':
+            with marks_lock:
+                body = json.dumps(read_marks(EDITS)).encode('utf-8')
+            return self.send(200, body, 'application/json')
+        if path == '/share':
+            q = parse_qs(urlsplit(self.path).query)
+            parts = [q.get(k, [''])[0].strip() for k in ('title', 'text', 'url')]
+            # o Android costuma pôr o link em "text"; evita repetir o mesmo link
+            text = '\n'.join(p for i, p in enumerate(parts) if p and p not in parts[:i] and not (i == 2 and p in parts[1]))
+            rec = save_text(text)
+            msg = 'Guardado ✓ A análise começa dentro de instantes.' if rec else 'Nada para guardar.'
+            return self.send(200, (SAVED_PAGE % msg).encode('utf-8'), 'text/html; charset=utf-8')
+        if THUMB_RE.match(path.lstrip('/')):
+            rel = path.lstrip('/')
+            if rel in allowed_thumbs():
+                try:
+                    with open(os.path.join(data_dir(), *rel.split('/')), 'rb') as f:
+                        return self.send(200, f.read(), IMG_TYPES[rel.rsplit('.', 1)[1].lower()], cache=True)
+                except OSError:
+                    pass
         if path == '/manifest.webmanifest':
             return self.send(200, MANIFEST, 'application/manifest+json')
         if path == '/sw.js':
@@ -199,10 +325,14 @@ class H(BaseHTTPRequestHandler):
         if origin and urlsplit(origin).netloc.lower() not in ALLOWED_HOSTS:
             return self.send(403, b'Origem nao permitida', 'text/plain; charset=utf-8')
         path = urlsplit(self.path).path
-        if path not in MARKS:
+        if path not in MARKS and path not in ('/api/edit', '/api/add'):
             return self.send(404, b'Nao encontrado', 'text/plain; charset=utf-8')
         if not self.headers.get('Content-Type', '').startswith('application/json'):
             return self.send(415, b'Esperava JSON', 'text/plain; charset=utf-8')
+        if path == '/api/add':
+            return self.add()
+        if path == '/api/edit':
+            return self.edit()
         try:
             n = int(self.headers.get('Content-Length') or 0)
             req = json.loads(self.rfile.read(min(n, 4096)) or b'{}')
@@ -221,6 +351,64 @@ class H(BaseHTTPRequestHandler):
             write_marks(file, data)
             body = json.dumps(data).encode('utf-8')
         log((words[0] if on else words[1]) + ':', item_id)
+        return self.send(200, body, 'application/json')
+
+    def body_json(self, limit=16384):
+        n = int(self.headers.get('Content-Length') or 0)
+        if n > limit:
+            raise ValueError('too big')
+        req = json.loads(self.rfile.read(n) or b'{}')
+        if not isinstance(req, dict):
+            raise ValueError('not an object')
+        return req
+
+    def add(self):
+        """POST /api/add {"text": "..."} -> guarda como se viesse do WhatsApp."""
+        try:
+            text = self.body_json().get('text')
+            if not isinstance(text, str):
+                raise ValueError(text)
+        except Exception:
+            return self.send(400, b'Pedido invalido', 'text/plain; charset=utf-8')
+        rec = save_text(text)
+        if not rec:
+            return self.send(400, b'Texto vazio', 'text/plain; charset=utf-8')
+        return self.send(200, json.dumps({'id': rec['id']}).encode('utf-8'), 'application/json')
+
+    def edit(self):
+        """POST /api/edit {"id", "category"?, "topic"?, "note"?}: valores vazios apagam a alteração.
+        -> mapa atualizado {id: {category, topic, note, at}}."""
+        try:
+            req = self.body_json()
+            item_id = req['id']
+            if not isinstance(item_id, str) or not ID_RE.match(item_id):
+                raise ValueError(item_id)
+            limits = {'category': 60, 'topic': 80, 'note': 3000}
+            fields = {}
+            for k, lim in limits.items():
+                if k in req:
+                    v = req[k]
+                    if v is not None and not isinstance(v, str):
+                        raise ValueError(k)
+                    fields[k] = (v or '').strip()[:lim]
+        except Exception:
+            return self.send(400, b'Pedido invalido', 'text/plain; charset=utf-8')
+        with marks_lock:
+            data = read_marks(EDITS)
+            cur = {k: v for k, v in (data.get(item_id) or {}).items() if k in ('category', 'topic', 'note')}
+            for k, v in fields.items():
+                if v:
+                    cur[k] = v
+                else:
+                    cur.pop(k, None)
+            if cur:
+                cur['at'] = time.strftime('%Y-%m-%dT%H:%M:%S')
+                data[item_id] = cur
+            else:
+                data.pop(item_id, None)
+            write_marks(EDITS, data)
+            body = json.dumps(data, ensure_ascii=False).encode('utf-8')
+        log('editado:', item_id, ', '.join(fields))
         return self.send(200, body, 'application/json')
 
     def log_message(self, fmt, *a):

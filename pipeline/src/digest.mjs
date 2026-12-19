@@ -43,7 +43,8 @@ const outTxt = `outbox/digest-${week}.txt`
 const prompt = fs.readFileSync(path.join(ROOT, 'prompts', 'digest.md'), 'utf8')
   .replaceAll('{{WEEK}}', week).replaceAll('{{FROM}}', from).replaceAll('{{TO}}', to)
   .replaceAll('{{COUNT}}', String(items.length)).replaceAll('{{OUT_MD}}', outMd).replaceAll('{{OUT_TXT}}', outTxt)
-  .replace('{{FILES}}', items.map(i => `- ${i.file}`).join('\n'))
+  .replace('{{FILES}}', [...items].sort((a, b) => (b.starred ? 1 : 0) - (a.starred ? 1 : 0))
+    .map(i => `- ${i.file}${i.starred ? ' ⭐ (destacado com estrela)' : ''}${i.note ? ` (nota do utilizador: ${String(i.note).replace(/\s+/g, ' ').slice(0, 400)})` : ''}`).join('\n'))
 log(`Digest ${week}: ${items.length} item(s)`)
 const r = spawnSync('claude', ['-p', '--strict-mcp-config', '--model', config.digestModel || 'sonnet',
   '--allowedTools', `Read,Glob,Grep,Write(${outMd}),Write(${outTxt})`, '--output-format', 'text'],

@@ -1,6 +1,8 @@
 # Gera um token de longa duração (claude setup-token) e grava-o em secrets\claude-token.txt para o pipeline.
 $env:Path = "$env:USERPROFILE\.local\bin;$env:Path"
-$file = Join-Path $PSScriptRoot 'secrets\claude-token.txt'
+$runtime = (Get-Content "$PSScriptRoot\config.json" -Raw | ConvertFrom-Json).runtimeDir
+if (-not $runtime) { $runtime = $PSScriptRoot }
+$file = Join-Path $runtime 'secrets\claude-token.txt'
 Write-Host "1) Vai abrir o login do claude.ai no browser. Autoriza (se pedir codigo, cola-o aqui)." -ForegroundColor Cyan
 claude setup-token
 Write-Host ""

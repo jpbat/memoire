@@ -1,5 +1,6 @@
 {
   "dataDir": "C:/src/memoire",
+  "runtimeDir": "C:/Users/jpbat/whatsapp-kb",
   "idleSecondsBeforeExit": 45,
   "maxRunSeconds": 600,
   "downloadImages": true,

@@ -10,10 +10,10 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
-import { ROOT, config, DATA, P, readJson, writeJson, log } from './common.mjs'
+import { ROOT, RUNTIME, config, DATA, P, readJson, writeJson, log } from './common.mjs'
 
-const PY = path.join(ROOT, '.venv', 'Scripts', 'python.exe')
-const COOKIES = path.join(ROOT, 'secrets', 'instagram-cookies.txt')
+const PY = path.join(RUNTIME, '.venv', 'Scripts', 'python.exe')
+const COOKIES = path.join(RUNTIME, 'secrets', 'instagram-cookies.txt')
 const POST = /instagram\.com\/p\/([\w-]+)/i
 const NO_VIDEO = /no video|empty media/i
 const MAX_IMAGES = config.carouselMaxImages ?? 10

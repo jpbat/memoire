@@ -18,10 +18,15 @@ const items = readJson(path.join(DATA, 'index.json'), [])
 const byTopic = new Map()
 for (const i of items) if (i.topic) byTopic.set(i.topic, [...(byTopic.get(i.topic) || []), i])
 
+// Starred items first and marked, with the user's own note (from the app) next to the file
+const fileList = list => [...list].sort((a, b) => (b.starred ? 1 : 0) - (a.starred ? 1 : 0))
+  .map(i => `- ${i.file}${i.starred ? ' ⭐ (destacado com estrela)' : ''}${i.note ? ` (nota do utilizador: ${String(i.note).replace(/\s+/g, ' ').slice(0, 400)})` : ''}`).join('\n')
+
 for (const [topic, list] of [...byTopic].sort((a, b) => b[1].length - a[1].length)) {
   if (list.length < MIN) continue
   const fp = crypto.createHash('sha1')
-  for (const i of [...list].sort((a, b) => a.id.localeCompare(b.id))) fp.update(i.id + fs.readFileSync(path.join(DATA, i.file)))
+  // stars and the user's own notes count too: they change what the guide should highlight
+  for (const i of [...list].sort((a, b) => a.id.localeCompare(b.id))) fp.update(i.id + (i.starred ? '*' : '') + (i.note || '') + fs.readFileSync(path.join(DATA, i.file)))
   const hash = fp.digest('hex')
   const out = `guides/${slug(topic)}.md`
   if (state[topic] === hash && fs.existsSync(path.join(DATA, out))) continue
@@ -30,7 +35,7 @@ for (const [topic, list] of [...byTopic].sort((a, b) => b[1].length - a[1].lengt
   const prompt = fs.readFileSync(path.join(ROOT, 'prompts', 'guide.md'), 'utf8')
     .replaceAll('{{TOPIC}}', topic).replaceAll('{{OUT}}', out).replaceAll('{{COUNT}}', String(list.length))
     .replaceAll('{{CATEGORY}}', cats[0][0]).replaceAll('{{DATE}}', new Date().toISOString().slice(0, 10))
-    .replace('{{FILES}}', list.map(i => `- ${i.file}`).join('\n'))
+    .replace('{{FILES}}', fileList(list))
   log(`Guide: ${topic} (${list.length} items) -> ${out}`)
   const r = spawnSync('claude', [
     '-p', '--strict-mcp-config', '--model', config.guideModel || 'sonnet',

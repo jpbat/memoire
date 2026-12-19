@@ -9,7 +9,7 @@ from faster_whisper import WhisperModel
 
 MODEL = os.environ.get("WHISPER_MODEL", "small")
 model = WhisperModel(MODEL, device="cpu", compute_type="int8",
-                     download_root=os.path.join(os.path.dirname(__file__), "..", "models"))
+                     download_root=os.environ.get("WHISPER_MODELS_DIR") or os.path.join(os.path.dirname(__file__), "..", "models"))
 
 for f in sys.argv[1:]:
     try:

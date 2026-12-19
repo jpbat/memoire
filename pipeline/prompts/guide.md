@@ -27,6 +27,7 @@ Uma ou duas frases de enquadramento.
 ```
 
 Regras:
+- Itens marcados ⭐ foram destacados pelo utilizador: dá-lhes mais destaque (no topo da secção, e com mais pormenor). Se um item tiver "nota do utilizador", tem-na em conta (é a opinião ou o contexto dele).
 - Organiza por temas que façam sentido para este tópico (ex.: num jogo: Início, Missões, Mapa e locais, Dinheiro, Colecionáveis, Veículos; numa cidade: Comer, Ver e fazer, Grátis/barato, Natal, Transportes). Não organizes por data nem por ficheiro.
 - Junta informação repetida num só ponto; se duas fontes se contradizem, diz isso.
 - Cada ponto termina com o link `source` do item de onde veio (se o source for "whatsapp", escreve "(nota no WhatsApp)").

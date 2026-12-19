@@ -6,7 +6,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
-import { ROOT, DATA, P, readJson, writeJson } from './common.mjs'
+import { RUNTIME, DATA, P, readJson, writeJson } from './common.mjs'
 
 const STATE = path.join(P.state, 'artifact.json')
 const state = readJson(STATE, {})
@@ -18,7 +18,7 @@ let html = fs.readFileSync(path.join(DATA, 'dashboard.html'), 'utf8')
 const hash = crypto.createHash('sha1').update(html.replace(/"built":"[^"]*"/, '')).digest('hex').slice(0, 16)
 if (state.hash === hash) { console.log('UNCHANGED'); process.exit(0) }
 if (!html.includes('name="claude:search"')) html = html.replace(/(<title>[^<]*<\/title>)/, '$1\n<meta name="claude:search" content="A personal knowledge base dashboard: saved links and notes grouped by theme, with counts, a monthly timeline, topic guides and full-text search over every item. Like a private bookmarks library or reading log with charts.">')
-const out = path.join(ROOT, 'publish', 'index.html')
+const out = path.join(RUNTIME, 'publish', 'index.html')
 fs.mkdirSync(path.dirname(out), { recursive: true })
 fs.writeFileSync(out, html)
 console.log(`CHANGED ${hash} ${out}`)

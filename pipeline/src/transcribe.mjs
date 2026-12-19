@@ -10,12 +10,12 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
-import { ROOT, P, readJson, writeJson, log } from './common.mjs'
+import { ROOT, RUNTIME, P, readJson, writeJson, log } from './common.mjs'
 
-const PY = path.join(ROOT, '.venv', 'Scripts', 'python.exe')
+const PY = path.join(RUNTIME, '.venv', 'Scripts', 'python.exe')
 const VIDEO = /instagram\.com\/(reel|reels|p|tv)\/|tiktok\.com\/|youtube\.com\/(shorts|watch)|youtu\.be\//i
 const MAX_SECONDS = 15 * 60
-const IG_COOKIES = path.join(ROOT, 'secrets', 'instagram-cookies.txt')
+const IG_COOKIES = path.join(RUNTIME, 'secrets', 'instagram-cookies.txt')
 const backfill = process.argv.includes('--backfill')
 const dir = backfill ? P.processed : P.pending
 
@@ -46,7 +46,7 @@ for (const j of jobs) {
     j.item.transcriptError = (dl.stderr || dl.stdout || 'download failed').trim().split('\n').pop().slice(0, 300)
   } else {
     const tr = spawnSync(PY, [path.join(ROOT, 'src', 'transcribe.py'), path.join(tmp, audio)],
-      { encoding: 'utf8', timeout: 20 * 60 * 1000, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } })
+      { encoding: 'utf8', timeout: 20 * 60 * 1000, env: { ...process.env, PYTHONIOENCODING: 'utf-8', WHISPER_MODELS_DIR: path.join(RUNTIME, 'models') } })
     const line = (tr.stdout || '').trim().split('\n').pop()
     try {
       const r = JSON.parse(line)

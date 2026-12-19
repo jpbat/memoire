@@ -1,0 +1,10 @@
+# Machine-local runtime (lives in config.runtimeDir, C:\Users\jpbat\whatsapp-kb): never commit
+node_modules/
+.venv/
+models/
+auth/
+secrets/
+logs/
+publish/
+qr.png
+__pycache__/

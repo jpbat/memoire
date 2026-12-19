@@ -157,6 +157,41 @@
   .toast.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
   .toast button { border: 0; background: color-mix(in srgb, var(--bg) 18%, transparent); color: inherit; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-weight: 650; }
 
+  /* Thumbnails, "Novo", notes, card footer */
+  .item .th { float: right; width: 76px; height: 76px; object-fit: cover; border-radius: 10px; margin: 2px 0 6px 12px; background: var(--sunk); }
+  .item .new { display: inline-block; background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .02em; border-radius: 6px; padding: 1px 6px; margin-right: 6px; vertical-align: 2px; }
+  .item .note { margin: 0 0 8px; padding: 6px 10px; border-left: 3px solid var(--gold); background: color-mix(in srgb, var(--gold) 9%, var(--surface)); border-radius: 0 8px 8px 0; font-size: 14px; white-space: pre-wrap; }
+  .item .foot { clear: both; display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; }
+  .lnk { border: 0; background: none; padding: 4px 0; cursor: pointer; color: var(--muted); font-size: 13px; font-weight: 600; }
+  .lnk:hover { color: var(--accent-ink); }
+  .item details + .foot, .item .tags + .foot { margin-top: 6px; }
+  .editf { clear: both; margin-top: 10px; padding: 12px; background: var(--sunk); border-radius: 10px; display: grid; gap: 10px; }
+  .editf label { display: grid; gap: 4px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  .editf textarea, .editf input, .addbox textarea { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; outline: none; }
+  .editf textarea:focus, .editf input:focus, .addbox textarea:focus { border-color: var(--accent); }
+  .editf .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .editf .btns, .addbox .btns { display: flex; gap: 8px; justify-content: flex-end; align-items: center; }
+  .btn { border: 1px solid var(--line); background: var(--surface); border-radius: 9px; padding: 8px 14px; cursor: pointer; font-weight: 650; font-size: 14px; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.ghost { border-color: transparent; background: none; color: var(--muted); margin-right: auto; }
+  .btn[disabled] { opacity: .6; cursor: default; }
+  .addbtn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-size: 22px; line-height: 1; display: none; place-items: center; color: var(--accent-ink); box-shadow: var(--shadow); }
+  .addbtn.on { display: grid; }
+  .addbox { display: none; padding-bottom: 12px; gap: 8px; }
+  .addbox.on { display: grid; }
+  .warn { border: 1px solid var(--warn); color: var(--warn); background: var(--warn-bg); border-radius: var(--r); padding: 10px 14px; margin: 8px 0 16px; font-size: 14px; }
+  .hint { color: var(--faint); font-size: 12.5px; margin: -4px 0 10px; }
+  .gopen { margin-left: auto; }
+  /* Swipe: right = star, left = archive */
+  .swrap { position: relative; border-radius: var(--r); }
+  .swrap .bg { position: absolute; inset: 0; border-radius: var(--r); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; font-weight: 700; font-size: 14px; opacity: 0; }
+  .swrap.sw-r .bg { opacity: 1; background: color-mix(in srgb, var(--gold) 30%, var(--sunk)); color: #6b4c00; }
+  .swrap.sw-l .bg { opacity: 1; background: var(--sunk); color: var(--muted); }
+  .swrap.sw-r .bg .r, .swrap.sw-l .bg .l { visibility: hidden; }
+  .swrap.sw-go.sw-r .bg { background: var(--gold); color: #1c1b19; }
+  .swrap.sw-go.sw-l .bg { background: var(--accent); color: #fff; }
+  .swrap .item { will-change: transform; }
+
   @media (max-width: 860px) { .overview { grid-template-columns: 1fr; } .months { height: 120px; } }
   @media (max-width: 600px) {
     body { font-size: 14.5px; }
@@ -170,6 +205,8 @@
     .brand .upd { display: none; }
     .item { grid-template-columns: 1fr; padding: 14px; }
     .item .ic { display: none; }
+    .item .th { width: 64px; height: 64px; }
+    .editf .row { grid-template-columns: 1fr; }
     section { margin: 16px 0 22px; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -183,7 +220,12 @@
       <div class="brand"><h1>Memórias</h1><div class="upd" id="sub"></div></div>
       <span class="sp"></span>
       <span id="backlog"></span>
+      <button class="addbtn" id="addBtn" aria-label="Guardar um link ou nota" title="Guardar um link ou nota" aria-expanded="false">+</button>
     </div>
+    <form class="addbox" id="addBox">
+      <textarea id="addText" rows="2" placeholder="Cola um link ou escreve uma nota…" aria-label="Link ou nota para guardar"></textarea>
+      <div class="btns"><button type="button" class="btn ghost" id="addCancel">Cancelar</button><button type="submit" class="btn primary" id="addSave">Guardar</button></div>
+    </form>
     <div class="search" id="searchBox">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input type="search" id="q" placeholder="Pesquisar em tudo o que guardei…" autocomplete="off" aria-label="Pesquisar">
@@ -193,6 +235,7 @@
 </header>
 <main class="wrap">
   <div id="err" class="err" style="display:none"></div>
+  <div id="warn" class="warn" style="display:none"></div>
   <div id="overviewWrap">
     <section><div class="stats" id="tiles"></div></section>
     <section>
@@ -216,6 +259,7 @@
   <section id="itemsSec">
     <div class="sh"><h2>Itens</h2></div>
     <div class="filters" id="filters"></div>
+    <div class="hint" id="swipeHint" style="display:none">Dica: desliza um cartão para a direita para lhe dar estrela, para a esquerda para arquivar.</div>
     <div class="chips scroll topics" id="topics"></div>
     <div class="items" id="list"></div>
     <button class="more" id="more" style="display:none"></button>
@@ -230,7 +274,9 @@ const GUIDES = /*__GUIDES__*/null || {};
 let ARCHIVED = /*__ARCHIVED__*/null || {};
 // Starred cards {id: date}: highlighted, listed first, and a "Com estrela" filter. Same storage as the archive.
 let STARRED = /*__STARRED__*/null || {};
-let canArchive = false; // only when served by serve.py, which stores the archive and the stars
+// Edits made in the app {id: {category?, topic?, note?}}: applied on top of the analysed items (applyEdits).
+let EDITS = /*__EDITS__*/null || {};
+let canArchive = false; // only when served by serve.py, which stores the archive, the stars and the edits
 const isArch = i => !!ARCHIVED[i.id];
 const isStar = i => !!STARRED[i.id];
 const active = () => ITEMS.filter(i => !isArch(i));
@@ -241,7 +287,74 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const PAGE = 40;
-let state = { cat: null, topic: null, q: '', shown: PAGE, archived: false, starred: false };
+let state = { cat: null, topic: null, q: '', shown: PAGE, archived: false, starred: false, fresh: false, editing: null };
+
+// ---- Edits overlay: original category/topic kept in i.orig so an edit can be undone ----
+function applyEdits() {
+  for (const i of ITEMS) {
+    i.orig ||= { category: i.category, topic: i.topic };
+    const e = EDITS[i.id] || {};
+    i.category = e.category || i.orig.category;
+    i.topic = e.topic || i.orig.topic;
+    i.note = e.note || '';
+    i._hay = null; // search index, rebuilt lazily
+  }
+}
+applyEdits();
+
+// ---- "Novo": saved after the last time the app was left (stored on this device) ----
+const SEEN_KEY = 'memorias.lastSeen';
+let NEW_SINCE = null;
+try { NEW_SINCE = localStorage.getItem(SEEN_KEY); if (!NEW_SINCE) localStorage.setItem(SEEN_KEY, new Date().toISOString()); } catch {}
+const isNew = i => !!NEW_SINCE && String(i.ts || i.date) > NEW_SINCE;
+const markSeen = () => { try { localStorage.setItem(SEEN_KEY, new Date().toISOString()); } catch {} };
+addEventListener('pagehide', markSeen);
+document.addEventListener('visibilitychange', () => { if (document.hidden) markSeen(); });
+
+// ---- Tolerant search: accents ignored, plurals, PT/EN synonyms, small typos ----
+const SYN_GROUPS = [
+  'receita receitas recipe recipes cozinha cooking comida food prato pratos', 'viagem viagens travel trip viajar ferias holiday holidays vacation',
+  'jogo jogos game games gaming videojogo videojogos', 'carro carros car cars veiculo veiculos vehicle vehicles',
+  'musica musicas music cancao song songs', 'filme filmes movie movies film films', 'serie series show shows',
+  'casa home house', 'praia praias beach beaches', 'restaurante restaurantes restaurant restaurants comer eat',
+  'dica dicas tip tips truque truques trick tricks', 'guia guias guide guides tutorial tutoriais',
+  'impressao impressora print printing printer', 'telemovel telefone phone smartphone', 'computador pc computer portatil laptop',
+  'cidade cidades city cities', 'compras comprar shopping buy', 'saude health', 'treino treinos workout exercicio exercise ginasio gym',
+  'dinheiro money', 'barato cheap gratis free', 'missao missoes mission missions', 'mapa map', 'arma armas weapon weapons',
+  'natal christmas xmas', 'livro livros book books', 'ferramenta ferramentas tool tools', 'ia ai', 'modelo modelos model models',
+];
+const SYN = new Map();
+for (const g of SYN_GROUPS) { const ws = g.split(' '); for (const w of ws) SYN.set(w, ws); }
+const stem = w => w.length > 4 ? w.replace(/(oes|aes|ns|es|s)$/, '') : w;
+function lev(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i]; let best = i;
+    for (let j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); best = Math.min(best, cur[j]); }
+    if (best > max) return max + 1;
+    prev = cur;
+  }
+  return prev[b.length];
+}
+function hayOf(i) {
+  if (!i._hay) {
+    const text = norm([i.title, i.topic, i.category, i.summary, i.knowledge, i.note, (i.tags || []).join(' '), i.source].join(' '));
+    i._hay = { text, words: new Set(text.split(/[^a-z0-9]+/).filter(w => w.length > 1)) };
+  }
+  return i._hay;
+}
+let matchedWords = new Set(); // fuzzy/synonym matches, highlighted too
+// 3 = exact text, 2 = synonym or plural, 1 = typo-tolerant; 0 = no match
+function termScore(t, h) {
+  if (h.text.includes(t)) return 3;
+  const st = stem(t), alts = new Set([st, ...(SYN.get(t) || SYN.get(st) || [])].map(stem));
+  for (const w of h.words) if (alts.has(stem(w))) { matchedWords.add(w); return 2; }
+  const max = t.length >= 7 ? 2 : t.length >= 4 ? 1 : 0;
+  if (!max) return 0;
+  for (const w of h.words) if (w.length >= 3 && lev(t, w, max) <= max) { matchedWords.add(w); return 1; }
+  return 0;
+}
 
 const CAT_EMOJI = { 'jogos': '🎮', 'tecnologia': '💻', 'viagens': '✈️', 'saude & desporto': '🏃', 'compras': '🛍️', 'casa': '🏠', 'receitas': '🍳', 'humor': '😂', 'ideias': '💡', 'entretenimento': '🎬', 'musica': '🎵', 'livros': '📚', 'financas': '💶', 'trabalho': '💼', 'educacao': '🎓', 'arte': '🎨', 'moda': '👕', 'carros': '🚗', 'natureza': '🌿', 'animais': '🐾' };
 const catEmoji = c => CAT_EMOJI[norm(c)] || '📌';
@@ -312,18 +425,26 @@ function scrollToItems() { const y = $('itemsSec').getBoundingClientRect().top +
 
 function filtered() {
   const terms = norm(state.q).split(/\s+/).filter(Boolean);
-  const out = pool().filter(i => {
-    if (state.cat && i.category !== state.cat) return false;
-    if (state.topic && i.topic !== state.topic) return false;
-    if (!terms.length) return true;
-    const hay = norm([i.title, i.topic, i.category, i.summary, i.knowledge, (i.tags || []).join(' '), i.source].join(' '));
-    return terms.every(t => hay.includes(t));
-  });
-  return out.filter(isStar).concat(out.filter(i => !isStar(i)));
+  matchedWords = new Set();
+  const scored = [];
+  for (const i of pool()) {
+    if (state.cat && i.category !== state.cat) continue;
+    if (state.topic && i.topic !== state.topic) continue;
+    if (state.fresh && !isNew(i)) continue;
+    let score = 0;
+    if (terms.length) {
+      const h = hayOf(i);
+      for (const t of terms) { const s = termScore(t, h); if (!s) { score = -1; break; } score += s; }
+      if (score < 0) continue;
+    }
+    scored.push([i, score]);
+  }
+  // best matches first; within the same score, starred cards first (stable: keeps the date order)
+  return scored.sort((a, b) => b[1] - a[1] || (isStar(b[0]) ? 1 : 0) - (isStar(a[0]) ? 1 : 0)).map(x => x[0]);
 }
 
 function highlight(html) {
-  const terms = norm(state.q).split(/\s+/).filter(t => t.length > 1);
+  const terms = [...new Set([...norm(state.q).split(/\s+/), ...matchedWords])].filter(t => t.length > 1);
   if (!terms.length) return html;
   // highlight only in text, not inside tags; accent-insensitive by mapping positions on the normalized text
   return html.replace(/(^|>)([^<]+)/g, (_, a, text) => {
@@ -355,11 +476,14 @@ function renderList() {
   const nStar = (state.archived ? ITEMS.filter(isArch) : active()).filter(isStar).length;
   if (state.archived) f.unshift(`<button class="tag-x" data-f="arch">🗄 Arquivados<span>✕</span></button>`);
   const extra = [];
+  const nNew = state.archived ? 0 : active().filter(isNew).length;
+  if (nNew || state.fresh) extra.push(`<button class="chip arc ${state.fresh ? 'sel' : ''}" id="showNew" aria-pressed="${state.fresh}">🆕 Novos<span class="k">${nNew}</span></button>`);
   if (nStar || state.starred) extra.push(`<button class="chip arc stc ${state.starred ? 'sel' : ''}" id="showStar" aria-pressed="${state.starred}">⭐ Com estrela<span class="k">${nStar}</span></button>`);
   if (!state.archived && nArch) extra.push(`<button class="chip arc" id="showArch">🗄 Arquivados<span class="k">${nArch}</span></button>`);
   if (extra.length) extra[0] = extra[0].replace('class="chip arc', 'class="chip arc first');
   $('filters').innerHTML = f.concat(extra).join('');
   if ($('showArch')) $('showArch').onclick = () => setArchivedView(true);
+  if ($('showNew')) $('showNew').onclick = () => { state.fresh = !state.fresh; state.shown = PAGE; renderList(); };
   if ($('showStar')) $('showStar').onclick = () => { state.starred = !state.starred; state.cat = null; state.topic = null; state.shown = PAGE; renderCats(); renderList(); };
   for (const b of $('filters').querySelectorAll('.tag-x')) b.onclick = () => {
     if (b.dataset.f === 'arch') return setArchivedView(false);
@@ -376,25 +500,123 @@ function renderList() {
     const type = TYPE[i.type] ?? esc(i.type);
     const starLbl = isStar(i) ? 'Tirar a estrela' : 'Destacar com estrela', archLbl = isArch(i) ? 'Desarquivar' : 'Arquivar';
     const acts = canArchive ? `<div class="acts"><button class="act star ${isStar(i) ? 'on' : ''}" data-id="${esc(i.id)}" title="${starLbl}" aria-label="${starLbl}" aria-pressed="${isStar(i)}">${ICON_STAR}</button><button class="act arch" data-id="${esc(i.id)}" title="${archLbl}" aria-label="${archLbl}">${isArch(i) ? ICON_UNARCH : ICON_ARCH}</button></div>` : '';
-    return `<article class="item${canArchive ? ' can' : ''}${isStar(i) ? ' starred' : ''}">${acts}
+    const thumb = i.thumb && /^(inbox\/media\/|https:\/\/i\.ytimg\.com\/)/.test(i.thumb) ? `<img class="th" src="${esc(i.thumb)}" alt="" loading="lazy" decoding="async">` : '';
+    const foot = [];
+    if (canArchive) foot.push(`<button class="lnk edit" data-id="${esc(i.id)}">✎ ${i.note ? 'Editar nota' : 'Nota / corrigir'}</button>`);
+    if (GUIDES[i.topic]) foot.push(`<button class="lnk gopen" data-g="${esc(i.topic)}">📖 Guia: ${esc(i.topic)}</button>`);
+    const editing = canArchive && state.editing === i.id;
+    const card = `<article class="item${canArchive ? ' can' : ''}${isStar(i) ? ' starred' : ''}" data-id="${esc(i.id)}">${acts}
       <div class="ic" title="${esc(i.category)}">${catEmoji(i.category)}</div>
       <div class="body">
-        <div class="t">${title}</div>
+        <div class="t">${isNew(i) ? '<span class="new">NOVO</span>' : ''}${title}</div>
         <div class="m"><span>${fmtDate(i.date)}</span><button class="dot" data-t="${esc(i.topic)}" data-c="${esc(i.category)}">${esc(i.topic)}</button>${href ? `<a class="dot src" href="${href}" target="_blank" rel="noopener">${esc(srcLabel(i))} ↗</a>` : (type ? `<span class="dot">${type}</span>` : '')}</div>
+        ${thumb}
+        ${i.note ? `<p class="note">📝 ${esc(i.note)}</p>` : ''}
         <p class="s">${esc(i.summary)}</p>
         ${i.knowledge ? `<details><summary>Ver o que aprendi</summary><div class="prose">${md(i.knowledge)}</div></details>` : ''}
         ${(i.tags || []).length ? `<div class="tags">${i.tags.filter(t => !['instagram', 'images', 'video', 'transcript'].includes(t)).slice(0, 6).map(t => `<span>#${esc(t)}</span>`).join('')}</div>` : ''}
+        ${editing ? editForm(i) : foot.length ? `<div class="foot">${foot.join('')}</div>` : ''}
       </div>
     </article>`;
+    return canArchive ? `<div class="swrap"><div class="bg" aria-hidden="true"><span class="l">⭐ ${isStar(i) ? 'Tirar estrela' : 'Estrela'}</span><span class="r">${isArch(i) ? 'Desarquivar' : 'Arquivar'} 🗄</span></div>${card}</div>` : card;
   }).join('') || (state.starred && !all.length && !searching ? '<div class="empty">Ainda não há cartões com estrela aqui.</div>' : state.archived && !all.length && !searching ? '<div class="empty">Não há cartões arquivados.</div>' : '<div class="empty">Nada encontrado. Experimenta outras palavras ou limpa os filtros.</div>');
-  if (searching) $('list').innerHTML = highlight($('list').innerHTML);
+  if (searching && !state.editing) $('list').innerHTML = highlight($('list').innerHTML);
   for (const b of $('list').querySelectorAll('.arch')) b.onclick = () => toggleArchive(b.dataset.id, b.closest('.item'));
   for (const b of $('list').querySelectorAll('.act.star')) b.onclick = () => toggleStar(b.dataset.id);
   for (const b of $('list').querySelectorAll('.m button')) b.onclick = () => { state.cat = b.dataset.c; state.topic = b.dataset.t; state.shown = PAGE; renderCats(); renderList(); scrollToItems(); };
   for (const d of $('list').querySelectorAll('details')) d.ontoggle = () => { if (d.open && searching) d.querySelector('.prose').innerHTML = highlight(d.querySelector('.prose').innerHTML); };
+  for (const img of $('list').querySelectorAll('img.th')) img.addEventListener('error', () => img.remove(), { once: true });
+  for (const b of $('list').querySelectorAll('.lnk.edit')) b.onclick = () => { state.editing = b.dataset.id; draft = null; renderList(); const t = $('list').querySelector('.editf textarea'); if (t) t.focus(); };
+  for (const b of $('list').querySelectorAll('.lnk.gopen')) b.onclick = () => openGuideFor(b.dataset.g);
+  const form = $('list').querySelector('.editf');
+  if (form) bindEditForm(form);
+  if (canArchive) for (const w of $('list').querySelectorAll('.swrap')) bindSwipe(w);
   const rest = all.length - list.length;
   $('more').style.display = rest > 0 ? 'block' : 'none';
   $('more').textContent = `Mostrar mais ${Math.min(rest, PAGE)} (faltam ${rest})`;
+  let hint = false;
+  try { hint = canArchive && matchMedia('(pointer: coarse)').matches && !localStorage.getItem('memorias.swipeHint') && list.length > 0; } catch {}
+  $('swipeHint').style.display = hint ? '' : 'none';
+  syncUrl();
+}
+
+// ---- Edit a card: note, category, topic (serve.py -> state/edits.json) ----
+let draft = null; // values typed in the open form, kept across re-renders
+function editForm(i) {
+  const d = draft || { note: i.note || '', category: i.category, topic: i.topic };
+  const cats = [...new Set(ITEMS.map(x => x.category).concat(ITEMS.map(x => x.orig.category)))].filter(Boolean).sort();
+  const topics = [...new Set(ITEMS.map(x => x.topic))].filter(Boolean).sort();
+  const changed = !!EDITS[i.id];
+  return `<form class="editf" data-id="${esc(i.id)}">
+    <label>A minha nota<textarea name="note" rows="3" maxlength="3000" placeholder="Porque guardei isto, o que quero fazer…">${esc(d.note)}</textarea></label>
+    <div class="row">
+      <label>Categoria<input name="category" list="dlCats" maxlength="60" value="${esc(d.category)}" autocomplete="off"></label>
+      <label>Tema<input name="topic" list="dlTopics" maxlength="80" value="${esc(d.topic)}" autocomplete="off"></label>
+    </div>
+    <datalist id="dlCats">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist>
+    <datalist id="dlTopics">${topics.map(t => `<option value="${esc(t)}">`).join('')}</datalist>
+    <div class="btns">${changed ? '<button type="button" class="btn ghost" data-reset>Repor original</button>' : ''}<button type="button" class="btn" data-cancel>Cancelar</button><button type="submit" class="btn primary">Guardar</button></div>
+  </form>`;
+}
+function bindEditForm(form) {
+  const id = form.dataset.id, i = ITEMS.find(x => x.id === id);
+  form.oninput = () => { draft = Object.fromEntries(['note', 'category', 'topic'].map(k => [k, form.elements[k].value])); };
+  form.querySelector('[data-cancel]').onclick = () => { state.editing = null; draft = null; renderList(); };
+  const reset = form.querySelector('[data-reset]');
+  if (reset) reset.onclick = () => saveEdit(id, { note: '', category: '', topic: '' }, 'Alterações repostas');
+  form.onsubmit = e => {
+    e.preventDefault();
+    const v = k => form.elements[k].value.trim();
+    // a field equal to the analysed value is not an edit: store empty so it follows future re-analyses
+    saveEdit(id, { note: v('note'), category: v('category') === i.orig.category ? '' : v('category'), topic: v('topic') === i.orig.topic ? '' : v('topic') }, 'Guardado');
+  };
+}
+async function saveEdit(id, fields, msg) {
+  for (const b of $('list').querySelectorAll('.editf button')) b.disabled = true;
+  try {
+    const r = await fetch('/api/edit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, ...fields }) });
+    if (!r.ok) throw new Error(r.status);
+    EDITS = await r.json();
+    state.editing = null; draft = null;
+    applyEdits(); rerenderAll();
+    toast(msg);
+  } catch {
+    for (const b of $('list').querySelectorAll('.editf button')) b.disabled = false;
+    toast('Não consegui guardar. O PC está ligado?');
+  }
+}
+
+// ---- Swipe a card: right = star, left = archive (the buttons stay) ----
+const SWIPE = 90;
+function bindSwipe(w) {
+  const el = w.querySelector('.item'), id = el.dataset.id;
+  let x0 = 0, y0 = 0, dx = 0, track = false, dir = null;
+  const reset = () => { el.style.transition = 'transform .18s'; el.style.transform = ''; setTimeout(() => { el.style.transition = ''; w.classList.remove('sw-l', 'sw-r', 'sw-go'); }, 190); };
+  el.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1 || e.target.closest('form, input, textarea')) { track = false; return; }
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; dir = null; track = true;
+  }, { passive: true });
+  el.addEventListener('touchmove', e => {
+    if (!track) return;
+    const mx = e.touches[0].clientX - x0, my = e.touches[0].clientY - y0;
+    if (!dir) { if (Math.abs(mx) < 12 && Math.abs(my) < 12) return; dir = Math.abs(mx) > Math.abs(my) * 1.4 ? 'h' : 'v'; }
+    if (dir !== 'h') { track = false; return; }
+    e.preventDefault();
+    dx = mx;
+    el.style.transform = `translateX(${dx}px)`;
+    w.classList.toggle('sw-r', dx > 0); w.classList.toggle('sw-l', dx < 0); w.classList.toggle('sw-go', Math.abs(dx) > SWIPE);
+  }, { passive: false });
+  el.addEventListener('touchend', () => {
+    if (!track || dir !== 'h') { track = false; return; }
+    track = false;
+    const go = Math.abs(dx) > SWIPE, right = dx > 0;
+    reset();
+    if (!go) return;
+    try { localStorage.setItem('memorias.swipeHint', '1'); } catch {}
+    if (navigator.vibrate) navigator.vibrate(10);
+    if (right) toggleStar(id); else toggleArchive(id, el);
+  });
+  el.addEventListener('touchcancel', () => { if (track) { track = false; reset(); } });
 }
 $('more').onclick = () => { state.shown += PAGE; renderList(); };
 
@@ -430,11 +652,64 @@ function renderGuides() {
   $('guidesCard').style.display = '';
   $('guideChips').innerHTML = topics.map(t => `<button class="chip ${openGuide === t ? 'sel' : ''}" data-g="${esc(t)}">📖 ${esc(t)}<span class="k">${ITEMS.filter(i => i.topic === t).length}</span></button>`).join('');
   for (const ch of $('guideChips').querySelectorAll('.chip')) ch.onclick = () => { openGuide = openGuide === ch.dataset.g ? null : ch.dataset.g; renderGuides(); };
+  if (openGuide && !GUIDES[openGuide]) openGuide = null;
   $('guide').innerHTML = openGuide
     ? `<div class="card guide"><div class="gh"><b>${esc(openGuide)}</b><button id="gclose">Fechar</button></div><div class="prose">${md(GUIDES[openGuide].md.replace(/^\s*#\s+.*\r?\n/, ''))}</div></div>`
     : '';
   if (openGuide) $('gclose').onclick = () => { openGuide = null; renderGuides(); };
+  syncUrl();
 }
+// "📖 Guia" on a card: leave the search/archive view and open that guide
+function openGuideFor(topic) {
+  setQ(''); state.archived = false; state.starred = false; state.fresh = false; state.editing = null;
+  openGuide = topic; render();
+  const y = $('guidesCard').getBoundingClientRect().top + scrollY - $('hdr').offsetHeight - 8;
+  scrollTo({ top: y, behavior: 'smooth' });
+}
+
+// ---- Filters in the URL (#q=…&cat=…): the Android back button undoes the last filter instead of closing the app ----
+let restoring = false, curHash = '';
+function hashOf() {
+  const p = new URLSearchParams();
+  if (state.q.trim()) p.set('q', state.q.trim());
+  if (state.cat) p.set('cat', state.cat);
+  if (state.topic) p.set('tema', state.topic);
+  if (state.archived) p.set('arquivados', '1');
+  if (state.starred) p.set('estrela', '1');
+  if (state.fresh) p.set('novos', '1');
+  if (openGuide) p.set('guia', openGuide);
+  const s = p.toString();
+  return s ? '#' + s : '';
+}
+function syncUrl() {
+  if (restoring) return;
+  const h = hashOf();
+  if (h === curHash) return;
+  const without = x => { const p = new URLSearchParams(x.replace(/^#/, '')); const had = p.has('q'); p.delete('q'); return [p.toString(), had]; };
+  const [a, hadQ] = without(curHash), [b, hasQ] = without(h);
+  // typing in the search box replaces the entry; starting a search or changing a filter adds one
+  const replace = a === b && hadQ === hasQ;
+  const url = location.pathname + location.search + (h || '');
+  try { replace ? history.replaceState(null, '', url) : history.pushState(null, '', url); } catch {}
+  curHash = h;
+}
+function applyHash() {
+  if (location.hash === '#guardado') { // back from /share (the "Partilhar" menu)
+    try { history.replaceState(null, '', location.pathname + location.search + curHash); } catch {}
+    setTimeout(() => toast('Guardado. A análise começa dentro de instantes.'), 300);
+    return;
+  }
+  const p = new URLSearchParams(location.hash.replace(/^#/, ''));
+  restoring = true;
+  state.cat = p.get('cat'); state.topic = p.get('tema'); state.archived = p.has('arquivados');
+  state.starred = p.has('estrela'); state.fresh = p.has('novos'); state.shown = PAGE; state.editing = null;
+  openGuide = p.get('guia');
+  setQ(p.get('q') || '');
+  render();
+  restoring = false;
+  curHash = hashOf();
+}
+addEventListener('popstate', applyHash);
 
 function setQ(v) { state.q = v; $('q').value = v; $('searchBox').classList.toggle('has', !!v); state.shown = PAGE; }
 function render() { renderCats(); renderList(); renderGuides(); }
@@ -496,14 +771,57 @@ async function loadArchive() {
       if (!r.ok || !(r.headers.get('content-type') || '').includes('json')) throw new Error(url);
       return r.json();
     };
-    const [arch, star] = await Promise.all([get('/api/archive'), get('/api/star')]);
-    const changed = !canArchive || JSON.stringify(arch) !== JSON.stringify(ARCHIVED) || JSON.stringify(star) !== JSON.stringify(STARRED);
-    ARCHIVED = arch; STARRED = star; canArchive = true;
-    if (changed) rerenderAll();
+    const [arch, star, edits] = await Promise.all([get('/api/archive'), get('/api/star'), get('/api/edit').catch(() => EDITS)]);
+    const changed = !canArchive || JSON.stringify(arch) !== JSON.stringify(ARCHIVED) || JSON.stringify(star) !== JSON.stringify(STARRED) || JSON.stringify(edits) !== JSON.stringify(EDITS);
+    ARCHIVED = arch; STARRED = star; EDITS = edits; canArchive = true;
+    $('addBtn').classList.add('on');
+    if (changed) { applyEdits(); rerenderAll(); }
   } catch {}
 }
-document.addEventListener('visibilitychange', () => { if (!document.hidden) loadArchive(); });
-renderStatic(); render(); loadArchive();
+
+// ---- Coming back to an app left open: reload if the pipeline built a newer dashboard meanwhile ----
+async function checkVersion() {
+  if (!window.MEMORIAS_VERSION || state.editing || $('addBox').classList.contains('on')) return;
+  try {
+    const r = await fetch('/api/version', { cache: 'no-store' });
+    const v = (await r.json()).v;
+    if (v && v !== window.MEMORIAS_VERSION) location.reload();
+  } catch {}
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { loadArchive(); checkVersion(); } });
+
+// ---- "+": save a link or note from the app (same queue as WhatsApp) ----
+function openAdd(on) {
+  $('addBox').classList.toggle('on', on); $('addBtn').setAttribute('aria-expanded', on);
+  if (on) $('addText').focus(); else $('addText').value = '';
+}
+$('addBtn').onclick = () => openAdd(!$('addBox').classList.contains('on'));
+$('addCancel').onclick = () => openAdd(false);
+$('addBox').onsubmit = async e => {
+  e.preventDefault();
+  const text = $('addText').value.trim();
+  if (!text) return;
+  $('addSave').disabled = true;
+  try {
+    const r = await fetch('/api/add', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) });
+    if (!r.ok) throw new Error(r.status);
+    openAdd(false);
+    toast('Guardado. A análise começa dentro de instantes.');
+  } catch { toast('Não consegui guardar. O PC está ligado?'); }
+  $('addSave').disabled = false;
+};
+
+// ---- Claude token about to expire (valid 1 year) ----
+if (META.tokenExpires) {
+  const days = Math.floor((new Date(META.tokenExpires) - Date.now()) / 864e5);
+  if (days <= 30) { $('warn').style.display = 'block'; $('warn').innerHTML = `<b>🔑 O token do Claude ${days > 0 ? `expira daqui a ${days} dias` : 'expirou'}</b> (${esc(META.tokenExpires)}). Renova no PC: corre <code>C:\\src\\memoire\\pipeline\\save-claude-token.ps1</code>.`; }
+}
+
+renderStatic();
+if (location.hash === '#guardado') { applyHash(); render(); }
+else if (location.hash.length > 1) applyHash();
+else render();
+loadArchive();
 </script>
 </body>
 </html>

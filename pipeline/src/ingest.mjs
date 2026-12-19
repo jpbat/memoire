@@ -14,19 +14,31 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { spawn } from 'node:child_process'
-import pino from 'pino'
-import QRCode from 'qrcode'
-import makeWASocket, {
+import { createRequire } from 'node:module'
+import { pathToFileURL } from 'node:url'
+import { ROOT, RUNTIME, config, DATA, P, readJsonl, readJson, writeJson, log } from './common.mjs'
+
+// The code lives in the repo (C:\src\memoire\pipeline) but node_modules stays in the runtime folder
+// (C:\Users\jpbat\whatsapp-kb), out of the Drive-synced folder: load the packages from there.
+const requireRuntime = createRequire(path.join(RUNTIME, 'package.json'))
+const load = name => import(pathToFileURL(requireRuntime.resolve(name)).href)
+const { default: pino } = await load('pino')
+const { default: QRCode } = await load('qrcode')
+const baileys = await load('baileys')
+const makeWASocket = baileys.default?.default || baileys.default || baileys.makeWASocket
+const {
   useMultiFileAuthState, DisconnectReason, downloadMediaMessage,
   normalizeMessageContent, jidNormalizedUser, Browsers, fetchLatestBaileysVersion,
-} from 'baileys'
-import { ROOT, config, DATA, P, readJsonl, readJson, writeJson, log } from './common.mjs'
+} = baileys
 
 const args = process.argv.slice(2)
 const pairIdx = args.indexOf('--pair')
 const pairNumber = pairIdx >= 0 ? String(args[pairIdx + 1] || '').replace(/\D/g, '') : null
 const daemon = args.includes('--daemon')
-const AUTH_DIR = path.join(ROOT, 'auth')
+const AUTH_DIR = path.join(RUNTIME, 'auth')
+// Only the self-chat matters: groups, status, broadcasts and channels are ignored before decryption
+// (they only filled the log with "no sender key record" errors).
+const ignoreJid = jid => /@(g\.us|broadcast|newsletter)$/.test(String(jid || ''))
 const logger = pino({ level: 'error' })
 let retryDelay = 2000
 process.on('unhandledRejection', e => log('unhandledRejection:', e?.message || e))
@@ -164,13 +176,14 @@ async function connect() {
     browser: Browsers.windows('Chrome'),
     syncFullHistory: true,
     markOnlineOnConnect: false,
+    shouldIgnoreJid: ignoreJid,
   })
   sock.ev.on('creds.update', saveCreds)
   let pairRequested = false
 
   sock.ev.on('connection.update', async (u) => {
     if (u.qr) {
-      await QRCode.toFile(path.join(ROOT, 'qr.png'), u.qr).catch(() => {})
+      await QRCode.toFile(path.join(RUNTIME, 'qr.png'), u.qr).catch(() => {})
       if (pairNumber && !pairRequested && !state.creds.registered) {
         pairRequested = true
         try {
@@ -276,6 +289,27 @@ function askClaude(question) {
     })
     child.stdin.end(prompt)
   })
+}
+
+// Watchdog: alerts.mjs (end of every hourly/quick run) writes state/last-run.json. If no run finished in
+// 3 hours the hourly task is stuck or off: say so on WhatsApp once, and again when it comes back.
+if (daemon) {
+  const LAST_RUN = path.join(P.state, 'last-run.json')
+  const WATCH = path.join(P.state, 'watchdog.json')
+  setInterval(() => {
+    const last = readJson(LAST_RUN, null)
+    if (!last?.at) return
+    const w = readJson(WATCH, {})
+    const late = Date.now() - new Date(last.at).getTime() > 3 * 3600e3
+    if (late && !w.alerted) {
+      fs.writeFileSync(path.join(OUTBOX, `alert-watchdog-${Date.now()}.txt`),
+        `${BOT} ⚠️ *Memórias*: o pipeline não corre há mais de 3 horas (última execução ${new Date(last.at).toLocaleString('pt-PT')}). Vê a tarefa "WhatsApp KB hourly" no PC.`)
+      writeJson(WATCH, { alerted: new Date().toISOString() })
+    } else if (!late && w.alerted) {
+      fs.writeFileSync(path.join(OUTBOX, `alert-watchdog-${Date.now()}.txt`), `${BOT} ✅ *Memórias*: o pipeline voltou a correr.`)
+      writeJson(WATCH, {})
+    }
+  }, 15 * 60 * 1000)
 }
 
 if (daemon) {
