@@ -116,7 +116,8 @@
   .filters .count { font-weight: 650; margin-right: 4px; }
   .tag-x { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-soft); color: var(--accent-ink); border: 0; border-radius: 999px; padding: 4px 6px 4px 11px; font-size: 13px; cursor: pointer; font-weight: 600; }
   .tag-x span { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: color-mix(in srgb, currentColor 15%, transparent); font-size: 12px; }
-  .topics { margin-bottom: 14px; }
+  .chips.topics { margin-bottom: 18px; }
+  @media (max-width: 700px) { .chips.scroll.topics { margin-bottom: 18px; } } /* the mobile .chips.scroll margin reset the gap to 0 */
   .items { display: grid; gap: 10px; }
   .item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; box-shadow: var(--shadow); display: grid; grid-template-columns: 38px 1fr; gap: 0 12px; }
   .item .ic { width: 38px; height: 38px; border-radius: 10px; background: var(--sunk); display: grid; place-items: center; font-size: 19px; }
