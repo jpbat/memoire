@@ -1,7 +1,9 @@
 // Runs at the end of every pipeline run (hourly and quick). Turns problems into WhatsApp messages
 // (outbox/, sent by the listener) so they are not only visible in a file or on the dashboard:
 //  - a new ERRO-*.txt in the data folder (analysis failing, Instagram cookies expired...): one message
-//    when it appears, one when it is gone;
+//    when it appears, one when it has been gone for RESOLVED_AFTER_H hours. The steps delete their
+//    ERRO file on the next good run (analyze.mjs after one good batch, carousel.mjs whenever no Instagram
+//    login fails), so a flapping problem stays one incident instead of an alert/resolved pair every hour;
 //  - the long-lived Claude token (secrets/claude-token.txt, valid 1 year from when it was saved):
 //    a reminder every 7 days during its last 30 days.
 // Also writes state/last-run.json, which the listener's watchdog uses to notice a stuck hourly task.
@@ -22,16 +24,22 @@ const send = (key, text) => {
 }
 
 // ---- ERRO-*.txt ----
+const RESOLVED_AFTER_H = 3
 const current = fs.readdirSync(DATA).filter(f => /^ERRO-.*\.txt$/i.test(f))
 for (const f of current) {
-  if (state.errors[f]) continue
+  if (typeof state.errors[f] === 'string') state.errors[f] = { since: state.errors[f] } // old format
+  if (state.errors[f]) { delete state.errors[f].goneAt; continue } // same incident, already told
   const body = fs.readFileSync(path.join(DATA, f), 'utf8').trim().slice(0, 700)
   send('erro', `⚠️ *Memórias: há um problema* (${f})\n\n${body}`)
-  state.errors[f] = now.toISOString()
+  state.errors[f] = { since: now.toISOString() }
 }
 for (const f of Object.keys(state.errors)) {
   if (current.includes(f)) continue
-  send('ok', `✅ *Memórias*: resolvido (${f} desapareceu).`)
+  if (typeof state.errors[f] === 'string') state.errors[f] = { since: state.errors[f] }
+  const e = state.errors[f]
+  if (!e.goneAt) { e.goneAt = now.toISOString(); continue }
+  if (now - new Date(e.goneAt) < RESOLVED_AFTER_H * 3600e3) continue
+  send('ok', `✅ *Memórias*: resolvido (${f} desapareceu há ${RESOLVED_AFTER_H} horas).`)
   delete state.errors[f]
 }
 
