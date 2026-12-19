@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Memórias</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f4f2ee; --surface: #ffffff; --sunk: #ebe8e2; --line: #e2ded6;
+    --ink: #1c1b19; --muted: #6b675f; --faint: #9a958b;
+    --accent: #2470cc; --accent-ink: #1b5aa8; --accent-soft: #e4eefa;
+    --gold: #f2b52c; --ok: #1f7a4a; --ok-bg: #dff1e6; --warn: #8a5800; --warn-bg: #f8ebcf; --bad: #b3261e;
+    --shadow: 0 1px 2px rgba(28,27,25,.05), 0 4px 16px rgba(28,27,25,.05);
+    --r: 14px;
+    --pad: max(16px, env(safe-area-inset-left, 0px));
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #121212; --surface: #1b1b1c; --sunk: #242426; --line: #2e2e31;
+      --ink: #eeece8; --muted: #a29e96; --faint: #75716a;
+      --accent: #5aa0f2; --accent-ink: #8bbcf6; --accent-soft: #1c2a3c;
+      --ok: #6fd19a; --ok-bg: #173323; --warn: #f0c46a; --warn-bg: #3a2c10; --bad: #ff8a80;
+      --shadow: 0 1px 2px rgba(0,0,0,.3);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent-ink); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button { font: inherit; color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 max(var(--pad), env(safe-area-inset-right, 0px)); }
+
+  /* Header */
+  header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: border-color .2s; padding-top: env(safe-area-inset-top, 0px); }
+  header.scrolled { border-bottom-color: var(--line); }
+  .bar { display: flex; align-items: center; gap: 12px; padding: 14px 0 10px; }
+  .mark { width: 34px; height: 34px; border-radius: 9px; background: var(--accent); display: grid; place-items: center; flex: none; }
+  .mark svg { width: 18px; height: 18px; }
+  .brand h1 { margin: 0; font-size: 20px; font-weight: 750; letter-spacing: -.02em; line-height: 1.1; }
+  .brand .upd { color: var(--muted); font-size: 12px; }
+  .sp { flex: 1; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+  .pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .pill.ok { background: var(--ok-bg); color: var(--ok); }
+  .pill.wait { background: var(--warn-bg); color: var(--warn); }
+  .search { position: relative; padding-bottom: 12px; }
+  .search svg { position: absolute; left: 14px; top: 13px; width: 18px; height: 18px; color: var(--faint); pointer-events: none; }
+  .search input { width: 100%; padding: 12px 40px 12px 42px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 16px; box-shadow: var(--shadow); outline: none; -webkit-appearance: none; }
+  .search input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .search input::-webkit-search-cancel-button { display: none; }
+  .search .x { position: absolute; right: 8px; top: 7px; width: 32px; height: 32px; border: 0; background: none; border-radius: 8px; cursor: pointer; color: var(--muted); font-size: 18px; display: none; }
+  .search.has .x { display: block; }
+
+  main { padding: 8px 0 calc(48px + env(safe-area-inset-bottom, 0px)); }
+  .err { border: 1px solid var(--bad); color: var(--bad); border-radius: var(--r); padding: 12px 16px; margin: 8px 0 16px; background: var(--surface); }
+  section { margin: 20px 0 28px; }
+  .sh { display: flex; align-items: baseline; gap: 10px; margin: 0 0 12px; }
+  .sh h2 { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .sh .aside { margin-left: auto; color: var(--faint); font-size: 12.5px; }
+
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .stat { background: var(--surface); border-radius: var(--r); padding: 14px 16px; box-shadow: var(--shadow); border: 1px solid var(--line); }
+  .stat .v { font-size: 28px; font-weight: 750; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .stat .l { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+  .stat.hl .v { color: var(--accent-ink); }
+
+  /* Overview: categories + months */
+  .overview { display: grid; grid-template-columns: 1fr 300px; gap: 16px; align-items: start; }
+  .cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .cat { position: relative; text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 12px 12px 14px; cursor: pointer; box-shadow: var(--shadow); overflow: hidden; transition: transform .12s, border-color .12s; }
+  .cat:hover { border-color: var(--faint); transform: translateY(-1px); }
+  .cat.sel { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .cat .e { font-size: 20px; line-height: 1; }
+  .cat .n { position: absolute; top: 11px; right: 12px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; }
+  .cat .name { display: block; margin-top: 8px; font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cat .meter { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--accent); opacity: .85; border-radius: 0 3px 0 0; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; box-shadow: var(--shadow); }
+  .months { display: flex; align-items: flex-end; gap: 8px; height: 150px; }
+  .months .col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+  .months .col .c { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; margin-bottom: 4px; }
+  .months .col .b { width: 100%; max-width: 38px; background: var(--accent); border-radius: 6px 6px 2px 2px; min-height: 3px; opacity: .9; }
+  .months .col:last-child .b { opacity: 1; }
+  .months .col .m { font-size: 11px; color: var(--faint); margin-top: 6px; white-space: nowrap; }
+
+  /* Chips */
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 12px; font-size: 13px; cursor: pointer; white-space: nowrap; }
+  .chip:hover { border-color: var(--faint); }
+  .chip .k { color: var(--faint); margin-left: 4px; font-variant-numeric: tabular-nums; }
+  .chip.sel { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .chip.sel .k { color: inherit; opacity: .7; }
+  @media (max-width: 700px) { .chips.scroll { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(-1 * var(--pad)); padding: 2px var(--pad); scrollbar-width: none; } .chips.scroll::-webkit-scrollbar { display: none; } }
+
+  /* Guide */
+  .guide { margin-top: 14px; }
+  .guide .gh { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .guide .gh b { font-size: 17px; }
+  .guide .gh button { margin-left: auto; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 5px 10px; cursor: pointer; font-size: 13px; color: var(--muted); }
+  .prose { max-width: 72ch; }
+  .prose h1 { font-size: 19px; margin: 14px 0 6px; letter-spacing: -.01em; }
+  .prose h2 { font-size: 16px; margin: 20px 0 6px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .prose h2:first-child { border-top: 0; padding-top: 0; }
+  .prose h3 { font-size: 14.5px; margin: 14px 0 4px; }
+  .prose ul, .prose ol { margin: 6px 0; padding-left: 22px; }
+  .prose li { margin: 4px 0; }
+  .prose li::marker { color: var(--faint); }
+  .prose p { margin: 8px 0; }
+  .prose a { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 2px; }
+
+  /* Items */
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 12px; }
+  .filters .count { font-weight: 650; margin-right: 4px; }
+  .tag-x { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-soft); color: var(--accent-ink); border: 0; border-radius: 999px; padding: 4px 6px 4px 11px; font-size: 13px; cursor: pointer; font-weight: 600; }
+  .tag-x span { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: color-mix(in srgb, currentColor 15%, transparent); font-size: 12px; }
+  .topics { margin-bottom: 14px; }
+  .items { display: grid; gap: 10px; }
+  .item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; box-shadow: var(--shadow); display: grid; grid-template-columns: 38px 1fr; gap: 0 12px; }
+  .item .ic { width: 38px; height: 38px; border-radius: 10px; background: var(--sunk); display: grid; place-items: center; font-size: 19px; }
+  .item .t { font-weight: 650; font-size: 15.5px; line-height: 1.35; letter-spacing: -.005em; }
+  .item .t a { color: var(--ink); }
+  .item .m { color: var(--muted); font-size: 12.5px; margin: 3px 0 6px; display: flex; flex-wrap: wrap; gap: 0 6px; }
+  .item .m .dot::before { content: "·"; margin-right: 6px; color: var(--faint); }
+  .item .m button { border: 0; background: none; padding: 0; color: inherit; cursor: pointer; font-size: inherit; }
+  .item .m button:hover { color: var(--accent-ink); text-decoration: underline; }
+  .item .s { margin: 0; color: var(--ink); opacity: .92; font-size: 14.5px; }
+  .item .tags { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12.5px; color: var(--faint); }
+  .item .body { min-width: 0; }
+  .item details { margin-top: 10px; }
+  .item summary { cursor: pointer; color: var(--accent-ink); font-size: 13.5px; font-weight: 600; list-style: none; display: inline-flex; align-items: center; gap: 4px; }
+  .item summary::-webkit-details-marker { display: none; }
+  .item summary::after { content: "▾"; font-size: 11px; transition: transform .15s; }
+  .item details[open] summary::after { transform: rotate(180deg); }
+  .item details .prose { margin-top: 6px; padding: 10px 14px; background: var(--sunk); border-radius: 10px; font-size: 14px; }
+  .src { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
+  mark { background: color-mix(in srgb, var(--gold) 45%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
+  .more { display: block; margin: 16px auto 0; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 10px 18px; cursor: pointer; font-weight: 600; }
+  .empty { color: var(--muted); padding: 32px 0; text-align: center; }
+  .item { position: relative; }
+  .item.can .t { padding-right: 64px; }
+  .acts { position: absolute; top: 10px; right: 10px; display: flex; gap: 2px; }
+  .act { width: 34px; height: 34px; border: 0; background: none; border-radius: 9px; cursor: pointer; color: var(--faint); display: grid; place-items: center; }
+  .act:hover, .act:focus-visible { background: var(--sunk); color: var(--ink); }
+  .act svg { width: 18px; height: 18px; }
+  .item.starred { border-color: color-mix(in srgb, var(--gold) 70%, var(--line)); background: color-mix(in srgb, var(--gold) 7%, var(--surface)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 45%, transparent), var(--shadow); }
+  .item.starred .ic { background: color-mix(in srgb, var(--gold) 22%, var(--sunk)); }
+  .act.on, .act.on:hover { color: var(--gold); }
+  .act.on svg { fill: currentColor; }
+  .chip.sel.stc { background: var(--gold); border-color: var(--gold); color: #1c1b19; }
+  .item.out { opacity: 0; transform: scale(.98); transition: opacity .18s, transform .18s; }
+  .chip.arc { color: var(--muted); }
+  .chip.arc.first { margin-left: auto; }
+  .toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: var(--ink); color: var(--bg); border-radius: 12px; padding: 10px 10px 10px 16px; display: flex; align-items: center; gap: 12px; font-size: 14px; box-shadow: 0 6px 24px rgba(0,0,0,.25); transition: opacity .18s, transform .18s; z-index: 50; max-width: calc(100vw - 32px); }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .toast button { border: 0; background: color-mix(in srgb, var(--bg) 18%, transparent); color: inherit; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-weight: 650; }
+
+  @media (max-width: 860px) { .overview { grid-template-columns: 1fr; } .months { height: 120px; } }
+  @media (max-width: 600px) {
+    body { font-size: 14.5px; }
+    .stats { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .stat { padding: 12px 14px; } .stat .v { font-size: 24px; }
+    .cats { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .cat { display: flex; align-items: center; gap: 8px; padding: 10px 12px; }
+    .cat .e { font-size: 17px; }
+    .cat .name { margin: 0; flex: 1; min-width: 0; font-size: 13.5px; }
+    .cat .n { position: static; order: 3; }
+    .brand .upd { display: none; }
+    .item { grid-template-columns: 1fr; padding: 14px; }
+    .item .ic { display: none; }
+    section { margin: 16px 0 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="wrap">
+    <div class="bar">
+      <div class="mark" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M4 1.5h10v15l-5-3.6-5 3.6z" fill="#fff"/><circle cx="9" cy="6.5" r="1.9" fill="#f2b52c"/></svg></div>
+      <div class="brand"><h1>Memórias</h1><div class="upd" id="sub"></div></div>
+      <span class="sp"></span>
+      <span id="backlog"></span>
+    </div>
+    <div class="search" id="searchBox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="q" placeholder="Pesquisar em tudo o que guardei…" autocomplete="off" aria-label="Pesquisar">
+      <button class="x" id="qx" aria-label="Limpar pesquisa">✕</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div id="err" class="err" style="display:none"></div>
+  <div id="overviewWrap">
+    <section><div class="stats" id="tiles"></div></section>
+    <section>
+      <div class="overview">
+        <div>
+          <div class="sh"><h2>Categorias</h2><span class="aside">toca para filtrar</span></div>
+          <div class="cats" id="cats"></div>
+        </div>
+        <div>
+          <div class="sh"><h2>Por mês</h2></div>
+          <div class="card"><div class="months" id="tl"></div></div>
+        </div>
+      </div>
+    </section>
+    <section id="guidesCard" style="display:none">
+      <div class="sh"><h2>Guias</h2><span class="aside">tudo o que guardei sobre um tema, num só sítio</span></div>
+      <div class="chips scroll" id="guideChips"></div>
+      <div id="guide"></div>
+    </section>
+  </div>
+  <section id="itemsSec">
+    <div class="sh"><h2>Itens</h2></div>
+    <div class="filters" id="filters"></div>
+    <div class="chips scroll topics" id="topics"></div>
+    <div class="items" id="list"></div>
+    <button class="more" id="more" style="display:none"></button>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="toastBtn">Anular</button></div>
+<script>
+const ITEMS = /*__DATA__*/null || [];
+const META = /*__META__*/null || {};
+const GUIDES = /*__GUIDES__*/null || {};
+// Archived cards {id: date}. Baked in at build time; the web app (serve.py) replaces it with the live copy.
+let ARCHIVED = /*__ARCHIVED__*/null || {};
+// Starred cards {id: date}: highlighted, listed first, and a "Com estrela" filter. Same storage as the archive.
+let STARRED = /*__STARRED__*/null || {};
+let canArchive = false; // only when served by serve.py, which stores the archive and the stars
+const isArch = i => !!ARCHIVED[i.id];
+const isStar = i => !!STARRED[i.id];
+const active = () => ITEMS.filter(i => !isArch(i));
+const pool = () => (state.archived ? ITEMS.filter(isArch) : active()).filter(i => !state.starred || isStar(i));
+// older builds only had META.pending
+const BACKLOG = META.backlog || { total: META.pending ?? 0, fresh: 0, pending: META.pending ?? 0 };
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const PAGE = 40;
+let state = { cat: null, topic: null, q: '', shown: PAGE, archived: false, starred: false };
+
+const CAT_EMOJI = { 'jogos': '🎮', 'tecnologia': '💻', 'viagens': '✈️', 'saude & desporto': '🏃', 'compras': '🛍️', 'casa': '🏠', 'receitas': '🍳', 'humor': '😂', 'ideias': '💡', 'entretenimento': '🎬', 'musica': '🎵', 'livros': '📚', 'financas': '💶', 'trabalho': '💼', 'educacao': '🎓', 'arte': '🎨', 'moda': '👕', 'carros': '🚗', 'natureza': '🌿', 'animais': '🐾' };
+const catEmoji = c => CAT_EMOJI[norm(c)] || '📌';
+const TYPE = { instagram: 'Instagram', video: 'Vídeo', artigo: 'Artigo', nota: 'Nota', produto: 'Produto', local: 'Local', imagem: 'Imagem', receita: 'Receita', outro: '' };
+function srcLabel(i) {
+  try {
+    const h = new URL(i.source).hostname.replace(/^www\.|^m\./, '');
+    if (/instagram/.test(h)) return 'Instagram';
+    if (/youtu/.test(h)) return 'YouTube';
+    if (/(^|\.)x\.com$|twitter/.test(h)) return 'X';
+    if (/tiktok/.test(h)) return 'TikTok';
+    if (/reddit/.test(h)) return 'Reddit';
+    return h;
+  } catch { return 'abrir'; }
+}
+const MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+function fmtDate(d) {
+  const [y, m, dd] = String(d).split('-').map(Number);
+  if (!y || !m) return esc(d);
+  const now = new Date();
+  const days = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(y, m - 1, dd || 1)) / 864e5);
+  if (days === 0) return 'hoje';
+  if (days === 1) return 'ontem';
+  return `${dd || ''} ${MONTHS[m - 1]}${y !== now.getFullYear() ? ' ' + y : ''}`.trim();
+}
+
+{ // header status
+  const b = $('backlog');
+  b.innerHTML = BACKLOG.total
+    ? `<span class="pill wait" title="${BACKLOG.fresh} acabadas de chegar, ${BACKLOG.pending} à espera da análise">${BACKLOG.total} por analisar</span>`
+    : '<span class="pill ok" title="0 mensagens por analisar">Tudo analisado</span>';
+  addEventListener('scroll', () => $('hdr').classList.toggle('scrolled', scrollY > 4), { passive: true });
+}
+
+function countBy(arr, f) { const m = new Map(); for (const x of arr) { const k = f(x); if (k) m.set(k, (m.get(k) || 0) + 1); } return [...m].sort((a, b) => b[1] - a[1]); }
+
+function renderStatic() {
+  const ITEMS = active();
+  const cats = countBy(ITEMS, i => i.category);
+  const week = Date.now() - 7 * 864e5;
+  const tiles = [
+    [ITEMS.length, 'itens guardados'],
+    [ITEMS.filter(i => new Date(i.date) >= week).length, 'nos últimos 7 dias', 'hl'],
+    [new Set(ITEMS.map(i => i.topic)).size, 'tópicos'],
+    [Object.keys(GUIDES).length || cats.length, Object.keys(GUIDES).length ? 'guias' : 'categorias'],
+  ];
+  $('tiles').innerHTML = tiles.map(([v, l, c]) => `<div class="stat ${c || ''}"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+  $('sub').textContent = META.built ? `Atualizado ${new Date(META.built).toLocaleString('pt-PT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}` : '';
+
+  let months = countBy(ITEMS, i => String(i.date).slice(0, 7)).sort((a, b) => a[0].localeCompare(b[0])).slice(-8);
+  const max = Math.max(1, ...months.map(m => m[1]));
+  $('tl').innerHTML = months.map(([m, n]) => {
+    const [y, mo] = m.split('-').map(Number);
+    return `<div class="col" title="${n} itens em ${MONTHS[mo - 1]} ${y}"><span class="c">${n}</span><div class="b" style="height:${Math.max(3, n / max * 100)}%"></div><span class="m">${MONTHS[mo - 1]}</span></div>`;
+  }).join('') || '<div class="empty">Ainda sem dados</div>';
+}
+
+function renderCats() {
+  const cats = countBy(pool(), i => i.category);
+  const max = Math.max(1, ...cats.map(c => c[1]));
+  $('cats').innerHTML = cats.map(([c, n]) => `<button class="cat ${state.cat === c ? 'sel' : ''}" data-c="${esc(c)}" aria-pressed="${state.cat === c}">
+      <span class="e">${catEmoji(c)}</span><span class="n">${n}</span><span class="name">${esc(c)}</span><span class="meter" style="width:${n / max * 100}%"></span></button>`).join('') || '<div class="empty">Ainda sem dados</div>';
+  for (const r of $('cats').querySelectorAll('.cat')) r.onclick = () => setCat(r.dataset.c, true);
+}
+function setCat(c, toggle) { state.cat = toggle && state.cat === c ? null : c; state.topic = null; state.shown = PAGE; render(); if (state.cat) scrollToItems(); }
+function setTopic(t, toggle) { state.topic = toggle && state.topic === t ? null : t; state.shown = PAGE; renderList(); }
+function scrollToItems() { const y = $('itemsSec').getBoundingClientRect().top + scrollY - $('hdr').offsetHeight - 8; if (y > scrollY + 40 || y < scrollY) scrollTo({ top: y, behavior: 'smooth' }); }
+
+function filtered() {
+  const terms = norm(state.q).split(/\s+/).filter(Boolean);
+  const out = pool().filter(i => {
+    if (state.cat && i.category !== state.cat) return false;
+    if (state.topic && i.topic !== state.topic) return false;
+    if (!terms.length) return true;
+    const hay = norm([i.title, i.topic, i.category, i.summary, i.knowledge, (i.tags || []).join(' '), i.source].join(' '));
+    return terms.every(t => hay.includes(t));
+  });
+  return out.filter(isStar).concat(out.filter(i => !isStar(i)));
+}
+
+function highlight(html) {
+  const terms = norm(state.q).split(/\s+/).filter(t => t.length > 1);
+  if (!terms.length) return html;
+  // highlight only in text, not inside tags; accent-insensitive by mapping positions on the normalized text
+  return html.replace(/(^|>)([^<]+)/g, (_, a, text) => {
+    const n = norm(text); const marks = [];
+    for (const t of terms) { let i = 0; while ((i = n.indexOf(t, i)) >= 0) { marks.push([i, i + t.length]); i += t.length; } }
+    if (!marks.length || n.length !== text.length) return a + text;
+    marks.sort((x, y) => x[0] - y[0]);
+    let out = '', pos = 0;
+    for (const [s, e] of marks) { if (s < pos) continue; out += text.slice(pos, s) + '<mark>' + text.slice(s, e) + '</mark>'; pos = e; }
+    return a + out + text.slice(pos);
+  });
+}
+
+function renderList() {
+  const searching = !!state.q.trim();
+  $('overviewWrap').style.display = searching || state.archived ? 'none' : '';
+  const base = pool().filter(i => !state.cat || i.category === state.cat);
+  const topics = countBy(base, i => i.topic).slice(0, 30);
+  $('topics').style.display = topics.length > 1 ? '' : 'none';
+  $('topics').innerHTML = topics.map(([t, n]) => `<button class="chip ${state.topic === t ? 'sel' : ''}" data-t="${esc(t)}">${esc(t)}<span class="k">${n}</span></button>`).join('');
+  for (const ch of $('topics').querySelectorAll('.chip')) ch.onclick = () => setTopic(ch.dataset.t, true);
+
+  const all = filtered();
+  const f = [`<span class="count">${all.length} ${all.length === 1 ? 'item' : 'itens'}</span>`];
+  if (state.cat) f.push(`<button class="tag-x" data-f="cat">${catEmoji(state.cat)} ${esc(state.cat)}<span>✕</span></button>`);
+  if (state.topic) f.push(`<button class="tag-x" data-f="topic">${esc(state.topic)}<span>✕</span></button>`);
+  if (searching) f.push(`<button class="tag-x" data-f="q">“${esc(state.q.trim())}”<span>✕</span></button>`);
+  const nArch = ITEMS.filter(isArch).length;
+  const nStar = (state.archived ? ITEMS.filter(isArch) : active()).filter(isStar).length;
+  if (state.archived) f.unshift(`<button class="tag-x" data-f="arch">🗄 Arquivados<span>✕</span></button>`);
+  const extra = [];
+  if (nStar || state.starred) extra.push(`<button class="chip arc stc ${state.starred ? 'sel' : ''}" id="showStar" aria-pressed="${state.starred}">⭐ Com estrela<span class="k">${nStar}</span></button>`);
+  if (!state.archived && nArch) extra.push(`<button class="chip arc" id="showArch">🗄 Arquivados<span class="k">${nArch}</span></button>`);
+  if (extra.length) extra[0] = extra[0].replace('class="chip arc', 'class="chip arc first');
+  $('filters').innerHTML = f.concat(extra).join('');
+  if ($('showArch')) $('showArch').onclick = () => setArchivedView(true);
+  if ($('showStar')) $('showStar').onclick = () => { state.starred = !state.starred; state.cat = null; state.topic = null; state.shown = PAGE; renderCats(); renderList(); };
+  for (const b of $('filters').querySelectorAll('.tag-x')) b.onclick = () => {
+    if (b.dataset.f === 'arch') return setArchivedView(false);
+    if (b.dataset.f === 'cat') { state.cat = null; state.topic = null; renderCats(); }
+    if (b.dataset.f === 'topic') state.topic = null;
+    if (b.dataset.f === 'q') setQ('');
+    renderList();
+  };
+
+  const list = all.slice(0, state.shown);
+  $('list').innerHTML = list.map(i => {
+    const href = i.source && /^https?:/.test(i.source) ? esc(i.source) : '';
+    const title = href ? `<a href="${href}" target="_blank" rel="noopener">${esc(i.title)}</a>` : esc(i.title);
+    const type = TYPE[i.type] ?? esc(i.type);
+    const starLbl = isStar(i) ? 'Tirar a estrela' : 'Destacar com estrela', archLbl = isArch(i) ? 'Desarquivar' : 'Arquivar';
+    const acts = canArchive ? `<div class="acts"><button class="act star ${isStar(i) ? 'on' : ''}" data-id="${esc(i.id)}" title="${starLbl}" aria-label="${starLbl}" aria-pressed="${isStar(i)}">${ICON_STAR}</button><button class="act arch" data-id="${esc(i.id)}" title="${archLbl}" aria-label="${archLbl}">${isArch(i) ? ICON_UNARCH : ICON_ARCH}</button></div>` : '';
+    return `<article class="item${canArchive ? ' can' : ''}${isStar(i) ? ' starred' : ''}">${acts}
+      <div class="ic" title="${esc(i.category)}">${catEmoji(i.category)}</div>
+      <div class="body">
+        <div class="t">${title}</div>
+        <div class="m"><span>${fmtDate(i.date)}</span><button class="dot" data-t="${esc(i.topic)}" data-c="${esc(i.category)}">${esc(i.topic)}</button>${href ? `<a class="dot src" href="${href}" target="_blank" rel="noopener">${esc(srcLabel(i))} ↗</a>` : (type ? `<span class="dot">${type}</span>` : '')}</div>
+        <p class="s">${esc(i.summary)}</p>
+        ${i.knowledge ? `<details><summary>Ver o que aprendi</summary><div class="prose">${md(i.knowledge)}</div></details>` : ''}
+        ${(i.tags || []).length ? `<div class="tags">${i.tags.filter(t => !['instagram', 'images', 'video', 'transcript'].includes(t)).slice(0, 6).map(t => `<span>#${esc(t)}</span>`).join('')}</div>` : ''}
+      </div>
+    </article>`;
+  }).join('') || (state.starred && !all.length && !searching ? '<div class="empty">Ainda não há cartões com estrela aqui.</div>' : state.archived && !all.length && !searching ? '<div class="empty">Não há cartões arquivados.</div>' : '<div class="empty">Nada encontrado. Experimenta outras palavras ou limpa os filtros.</div>');
+  if (searching) $('list').innerHTML = highlight($('list').innerHTML);
+  for (const b of $('list').querySelectorAll('.arch')) b.onclick = () => toggleArchive(b.dataset.id, b.closest('.item'));
+  for (const b of $('list').querySelectorAll('.act.star')) b.onclick = () => toggleStar(b.dataset.id);
+  for (const b of $('list').querySelectorAll('.m button')) b.onclick = () => { state.cat = b.dataset.c; state.topic = b.dataset.t; state.shown = PAGE; renderCats(); renderList(); scrollToItems(); };
+  for (const d of $('list').querySelectorAll('details')) d.ontoggle = () => { if (d.open && searching) d.querySelector('.prose').innerHTML = highlight(d.querySelector('.prose').innerHTML); };
+  const rest = all.length - list.length;
+  $('more').style.display = rest > 0 ? 'block' : 'none';
+  $('more').textContent = `Mostrar mais ${Math.min(rest, PAGE)} (faltam ${rest})`;
+}
+$('more').onclick = () => { state.shown += PAGE; renderList(); };
+
+// Minimal markdown: escape everything first, then headings, bullets, numbered lists, bold, italic and http(s) links
+function md(src) {
+  const inline = s => esc(s)
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+    .replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s).,;:!?]|$)/g, '$1<i>$2</i>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (_, t, u) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`);
+  let html = '', list = null;
+  const close = () => { if (list) { html += `</${list}>`; list = null; } };
+  for (const line of String(src).split(/\r?\n/)) {
+    const h = line.match(/^(#{1,3})\s+(.*)$/), li = line.match(/^\s*[-*]\s+(.*)$/), ol = line.match(/^\s*\d+[.)]\s+(.*)$/);
+    if (li || ol) {
+      const want = li ? 'ul' : 'ol';
+      if (list !== want) { close(); html += `<${want}>`; list = want; }
+      html += `<li>${inline((li || ol)[1])}</li>`; continue;
+    }
+    if (!line.trim()) continue;
+    close();
+    if (h) html += `<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`;
+    else html += `<p>${inline(line)}</p>`;
+  }
+  close();
+  return html;
+}
+
+let openGuide = null;
+function renderGuides() {
+  const ITEMS = active();
+  const topics = Object.keys(GUIDES).sort((a, b) => ITEMS.filter(i => i.topic === b).length - ITEMS.filter(i => i.topic === a).length);
+  if (!topics.length) return;
+  $('guidesCard').style.display = '';
+  $('guideChips').innerHTML = topics.map(t => `<button class="chip ${openGuide === t ? 'sel' : ''}" data-g="${esc(t)}">📖 ${esc(t)}<span class="k">${ITEMS.filter(i => i.topic === t).length}</span></button>`).join('');
+  for (const ch of $('guideChips').querySelectorAll('.chip')) ch.onclick = () => { openGuide = openGuide === ch.dataset.g ? null : ch.dataset.g; renderGuides(); };
+  $('guide').innerHTML = openGuide
+    ? `<div class="card guide"><div class="gh"><b>${esc(openGuide)}</b><button id="gclose">Fechar</button></div><div class="prose">${md(GUIDES[openGuide].md.replace(/^\s*#\s+.*\r?\n/, ''))}</div></div>`
+    : '';
+  if (openGuide) $('gclose').onclick = () => { openGuide = null; renderGuides(); };
+}
+
+function setQ(v) { state.q = v; $('q').value = v; $('searchBox').classList.toggle('has', !!v); state.shown = PAGE; }
+function render() { renderCats(); renderList(); renderGuides(); }
+let qt;
+$('q').oninput = e => { clearTimeout(qt); qt = setTimeout(() => { setQ(e.target.value); renderList(); }, 120); $('searchBox').classList.toggle('has', !!e.target.value); };
+$('q').onkeydown = e => { if (e.key === 'Escape') { setQ(''); renderList(); } };
+$('qx').onclick = () => { setQ(''); renderList(); $('q').focus(); };
+if (META.error) { const e = $('err'); e.style.display = 'block'; e.innerHTML = '<b>⚠ A análise automática está a falhar.</b> ' + esc(META.error) + ' (ver ERRO-PIPELINE.txt na pasta).'; }
+// ---- Archive (stored by serve.py in state/archived.json, shared by every device) ----
+const ICON_ARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><path d="M10 12h4"/></svg>';
+const ICON_UNARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><path d="M12 17v-6m-3 3 3-3 3 3"/></svg>';
+const ICON_STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>';
+function setArchivedView(on) { state.archived = on; state.starred = false; state.cat = null; state.topic = null; state.shown = PAGE; render(); scrollToItems(); }
+function rerenderAll() { renderStatic(); render(); }
+let toastT;
+function toast(msg, undo) {
+  $('toastMsg').textContent = msg;
+  $('toastBtn').style.display = undo ? '' : 'none';
+  $('toastBtn').onclick = () => { $('toast').classList.remove('on'); undo && undo(); };
+  $('toast').classList.add('on');
+  clearTimeout(toastT); toastT = setTimeout(() => $('toast').classList.remove('on'), 5000);
+}
+// kind: 'archive' (ARCHIVED, /api/archive) or 'star' (STARRED, /api/star)
+const MARK = {
+  archive: { get: () => ARCHIVED, set: v => { ARCHIVED = v; }, url: '/api/archive', field: 'archived' },
+  star: { get: () => STARRED, set: v => { STARRED = v; }, url: '/api/star', field: 'starred' },
+};
+async function saveMark(kind, id, on) {
+  const m = MARK[kind], prev = m.get(), next = { ...prev };
+  if (on) next[id] = new Date().toISOString(); else delete next[id];
+  m.set(next); rerenderAll();
+  try {
+    const r = await fetch(m.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, [m.field]: on }) });
+    if (!r.ok) throw new Error(r.status);
+    m.set(await r.json());
+    rerenderAll();
+    return true;
+  } catch {
+    m.set(prev); rerenderAll();
+    toast('Não consegui guardar. O PC está ligado?');
+    return false;
+  }
+}
+const saveArchive = (id, on) => saveMark('archive', id, on);
+async function toggleStar(id) {
+  const on = !STARRED[id];
+  if (await saveMark('star', id, on)) toast(on ? 'Destacado com estrela' : 'Estrela retirada', () => saveMark('star', id, !on));
+}
+async function toggleArchive(id, el) {
+  const archived = !ARCHIVED[id];
+  if (el) { el.classList.add('out'); await new Promise(r => setTimeout(r, 180)); }
+  if (await saveArchive(id, archived)) toast(archived ? 'Cartão arquivado' : 'Cartão desarquivado', () => saveArchive(id, !archived));
+}
+async function loadArchive() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  try {
+    const get = async url => {
+      const r = await fetch(url, { cache: 'no-store' });
+      if (!r.ok || !(r.headers.get('content-type') || '').includes('json')) throw new Error(url);
+      return r.json();
+    };
+    const [arch, star] = await Promise.all([get('/api/archive'), get('/api/star')]);
+    const changed = !canArchive || JSON.stringify(arch) !== JSON.stringify(ARCHIVED) || JSON.stringify(star) !== JSON.stringify(STARRED);
+    ARCHIVED = arch; STARRED = star; canArchive = true;
+    if (changed) rerenderAll();
+  } catch {}
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) loadArchive(); });
+renderStatic(); render(); loadArchive();
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "dataDir": "C:/src/memoire",
+  "idleSecondsBeforeExit": 45,
+  "maxRunSeconds": 600,
+  "downloadImages": true,
+  "claudeModel": "haiku",
+  "batchSize": 20,
+  "maxItemsPerDay": 60,
+  "guideModel": "sonnet",
+  "guideMinItems": 3,
+  "answerModel": "sonnet",
+  "maxAnswersPerHour": 15,
+  "digestModel": "sonnet",
+  "answerQuestions": false,
+  "quickRun": true,
+  "quickRunDelaySeconds": 90
+}
